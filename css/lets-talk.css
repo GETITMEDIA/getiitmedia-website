@@ -1,0 +1,922 @@
+/* ==========================================================================
+   "Let's Talk" contact + footer section.
+   Self-contained: every rule is prefixed .lt- so nothing clashes with the
+   rest of the template's CSS.
+   ========================================================================== */
+
+.lt-footer {
+  /* pin the base line-height so the footer looks the same on pages
+     that don't load style.css (e.g. portfolio.html) */
+  line-height: 1.8;
+  --lt-bg: #0a0a0a;
+  --lt-panel: rgba(255, 255, 255, 0.045);
+  --lt-border: rgba(255, 255, 255, 0.1);
+  --lt-text: #ffffff;
+  --lt-muted: #9ea2ab;
+  --lt-accent: #e8622c;
+  position: relative;
+  background:
+    radial-gradient(560px 360px at 8% 0%, rgba(232, 98, 44, 0.16), transparent 70%),
+    radial-gradient(620px 420px at 95% 100%, rgba(255, 210, 63, 0.1), transparent 70%),
+    var(--lt-bg);
+  overflow: hidden;
+  border-radius: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0 0;
+  border: 1px solid var(--lt-border);
+  border-bottom: none;
+  margin: 0;
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.7);
+  padding: clamp(48px, 6vw, 80px) 0 0;
+}
+
+.lt-outer {
+  max-width: 1400px;
+  margin: 0 auto 32px;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* corner dot-grid, top-left */
+.lt-dotgrid {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  width: 96px;
+  height: 70px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.3px, transparent 1.3px);
+  background-size: 14px 14px;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+/* decorative orange wave lines, bottom-left */
+.lt-waves {
+  position: absolute;
+  left: -40px;
+  bottom: 210px;
+  width: 420px;
+  height: 160px;
+  z-index: 1;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ---------------- Top 4-column contact grid ---------------- */
+
+.lt-grid {
+  display: grid;
+  /* contact column is widest so each email address fits on one line */
+  grid-template-columns: 1fr 1.05fr 1fr 1.3fr;
+  gap: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.lt-col {
+  padding: 0 32px;
+  position: relative;
+}
+
+.lt-col:first-child {
+  padding-left: 0;
+}
+
+.lt-col:last-child {
+  padding-right: 0;
+}
+
+.lt-col:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--lt-border);
+}
+
+@media (max-width: 1199.98px) {
+  .lt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+
+  .lt-col:nth-child(3)::before {
+    display: none;
+  }
+
+  .lt-col:nth-child(1),
+  .lt-col:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .lt-col:nth-child(2),
+  .lt-col:nth-child(4) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* minmax(0, 1fr): a plain 1fr column can't shrink below the long email
+     address, which pushed the whole footer past the screen edge */
+  .lt-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+  }
+
+  .lt-outer {
+    padding: 0 20px;
+  }
+
+  .lt-contact-value,
+  .lt-social-sub {
+    overflow-wrap: anywhere;
+  }
+
+  /* higher specificity: the base .lt-contact-value rule comes later */
+  .lt-footer .lt-contact-value {
+    font-size: 0.86rem;
+  }
+
+  .lt-col {
+    padding: 0 !important;
+  }
+
+  .lt-col::before {
+    display: none !important;
+  }
+}
+
+/* --- Column 1: Let's Talk --- */
+
+.lt-heading {
+  margin: 0 0 50px; /* was 18px: room for the arrow above the underline */
+  font-weight: 800;
+  font-size: clamp(2.2rem, 3.2vw, 2.9rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  color: var(--lt-text);
+}
+
+.lt-heading .lt-heading-accent {
+  display: block;
+  position: relative;
+  background: linear-gradient(90deg, #ffd23f 0%, var(--lt-accent) 25%, #e6395a 50%, var(--lt-accent) 75%, #ffd23f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: ltTalkFlow 5s linear infinite;
+}
+
+@keyframes ltTalkFlow {
+  0% {
+    background-position: 0% 0;
+  }
+
+  100% {
+    background-position: -250% 0;
+  }
+}
+
+.lt-heading-arrow {
+  /* looped hand-drawn arrow at the bottom-left of "TALK", below the letters
+     and above the underline (the heading's bottom margin makes the room) */
+  position: absolute;
+  left: -6px;
+  top: calc(100% + 6px);
+  width: 72px;
+  height: 36px;
+  overflow: visible;
+  pointer-events: none;
+  /* glides up-right and back */
+  animation: ltArrowLaunch 2.2s ease-in-out infinite;
+}
+
+@keyframes ltArrowLaunch {
+  0%, 100% { transform: translate(0, 0); opacity: 1; }
+  45%      { transform: translate(6px, -4px); opacity: 1; }
+  60%      { transform: translate(9px, -6px); opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-heading-arrow { animation: none; }
+}
+
+.lt-underline {
+  width: 46px;
+  height: 3px;
+  background: var(--lt-accent);
+  border-radius: 3px;
+  margin: 0 0 22px;
+}
+
+.lt-desc {
+  color: var(--lt-muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
+  max-width: 300px;
+  margin: 0 0 30px;
+}
+
+.lt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: 1.5px solid var(--lt-accent);
+  border-radius: 100px;
+  padding: 8px 26px 8px 8px;
+  color: var(--lt-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.lt-btn:hover {
+  background: rgba(232, 98, 44, 0.12);
+  transform: translateY(-2px);
+  color: var(--lt-text);
+  box-shadow: 0 16px 34px -16px rgba(232, 98, 44, 0.55);
+}
+
+.lt-btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--lt-accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* --- Column 2: Get in touch with us (social cards) --- */
+
+.lt-col-title {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lt-text);
+}
+
+.lt-social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lt-social-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--lt-panel);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--lt-border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-decoration: none;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lt-social-card:hover {
+  border-color: rgba(232, 98, 44, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+  box-shadow: 0 14px 30px -18px rgba(232, 98, 44, 0.5);
+}
+
+.lt-social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+}
+
+.lt-social-icon--ig {
+  background: radial-gradient(circle at 30% 30%, #fdf497, #fd5949 45%, #d6249f 70%, #285AEB);
+}
+
+.lt-social-icon--fb {
+  background: #1877f2;
+}
+
+.lt-social-icon--li {
+  background: #0077b5;
+}
+
+.lt-social-icon--yt {
+  background: #ff0000;
+}
+
+.lt-social-icon--gg {
+  background: #fff;
+  color: #111;
+}
+
+.lt-social-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.lt-social-title {
+  color: var(--lt-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.lt-social-sub {
+  color: var(--lt-muted);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lt-social-arrow {
+  color: var(--lt-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.lt-social-card:hover .lt-social-arrow {
+  color: var(--lt-accent);
+  transform: translateX(3px);
+}
+
+/* --- Column 3: Brand --- */
+
+.lt-logo {
+  max-width: 270px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.lt-brand-desc {
+  color: var(--lt-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* --- Column 4: Contact info --- */
+
+.lt-contact-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lt-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  /* negative side margin keeps the hover panel but lines the icon up with the column title */
+  padding: 8px 12px;
+  margin: 0 -12px 8px;
+  border-radius: 14px;
+  background: transparent;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.lt-contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.lt-contact-item:hover {
+  background: var(--lt-panel);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transform: translateX(4px);
+}
+
+.lt-contact-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 98, 44, 0.5);
+  background: rgba(232, 98, 44, 0.08);
+  color: var(--lt-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.lt-contact-label {
+  margin: 0 0 4px;
+  color: var(--lt-muted);
+  font-size: 0.85rem;
+}
+
+.lt-contact-value {
+  margin: 0;
+  color: var(--lt-text);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.lt-contact-value + .lt-contact-value {
+  margin-top: 6px;
+}
+
+.lt-nowrap {
+  white-space: nowrap;
+}
+
+
+/* each email / phone number is its own mailto: / tel: link */
+a.lt-contact-email,
+a.lt-contact-phone {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a.lt-contact-phone + a.lt-contact-phone {
+  margin-top: 2px;
+}
+
+a.lt-contact-email:hover,
+a.lt-contact-email:focus-visible,
+a.lt-contact-phone:hover,
+a.lt-contact-phone:focus-visible {
+  color: var(--lt-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* phone: two numbers per line ("+91 98439 26286 / 98439 26261"),
+   each number still its own tel: link */
+.lt-footer .lt-phone-row {
+  display: block;
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 0.95vw, 0.92rem);
+}
+.lt-phone-row + .lt-phone-row {
+  margin-top: 4px;
+}
+.lt-phone-row a.lt-contact-phone {
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* keep each email address on a single line */
+.lt-footer .lt-contact-email {
+  white-space: nowrap;
+  font-size: clamp(0.75rem, 0.95vw, 0.92rem);
+}
+
+/* ---------------- Trust / feature bar ---------------- */
+
+.lt-features {
+  max-width: 1400px;
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.lt-features-inner {
+  /* one equal column per item, so pages with 3 or 4 items both sit on one row */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background: var(--lt-panel);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--lt-border);
+  border-radius: 20px;
+  padding: 26px clamp(12px, 2vw, 24px);
+  box-shadow: 0 20px 50px -30px rgba(0, 0, 0, 0.6);
+}
+
+.lt-feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 4px 16px;
+  position: relative;
+  min-width: 0;
+}
+
+.lt-feature:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--lt-border), transparent);
+}
+
+.lt-feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 98, 44, 0.5);
+  background: rgba(232, 98, 44, 0.08);
+  color: var(--lt-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.lt-feature:hover .lt-feature-icon {
+  background: rgba(232, 98, 44, 0.16);
+  border-color: var(--lt-accent);
+}
+
+.lt-feature-title {
+  margin: 0 0 3px;
+  color: var(--lt-text);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.lt-feature-sub {
+  margin: 0;
+  color: var(--lt-muted);
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 991.98px) {
+  .lt-features-inner {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+    padding: 24px 16px;
+  }
+
+  .lt-feature {
+    justify-content: flex-start;
+    padding: 4px 16px;
+  }
+
+  /* no divider at the start of a row */
+  .lt-feature:nth-child(odd)::before {
+    display: none;
+  }
+
+  /* an odd one out takes the full last row instead of hanging on the left */
+  .lt-feature:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .lt-features {
+    padding: 0 16px;
+  }
+
+  .lt-features-inner {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+    padding: 8px 20px;
+  }
+
+  .lt-feature,
+  .lt-feature:last-child:nth-child(odd) {
+    justify-content: flex-start;
+    padding: 16px 0;
+  }
+
+  .lt-feature::before {
+    display: none !important;
+  }
+
+  .lt-feature + .lt-feature {
+    border-top: 1px solid var(--lt-border);
+  }
+}
+
+/* ---------------- Bottom footer bar ---------------- */
+
+.lt-bottom {
+  max-width: 1400px;
+  margin: clamp(24px, 3vw, 36px) auto 0;
+  padding: 22px 32px clamp(28px, 4vw, 40px);
+  border-top: 1px solid var(--lt-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.lt-bottom-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.lt-bottom-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--lt-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.lt-bottom-copy {
+  margin: 0;
+  color: var(--lt-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.lt-bottom-copy strong {
+  color: var(--lt-accent);
+  font-weight: 700;
+}
+
+.lt-bottom-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.lt-bottom-nav a {
+  color: var(--lt-text);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lt-bottom-nav a:hover {
+  color: var(--lt-accent);
+}
+
+.lt-bottom-nav span {
+  color: rgba(232, 98, 44, 0.6);
+}
+
+/* Legal pill buttons in footer bottom bar */
+.lt-bottom-nav a[href="privacy-policy.html"],
+.lt-bottom-nav a[href="terms-conditions.html"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 98, 44, 0.48);
+  background: rgba(232, 98, 44, 0.1);
+  color: var(--lt-text);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"]::before,
+.lt-bottom-nav a[href="terms-conditions.html"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-color: var(--lt-accent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  transition: background-color 0.25s ease;
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E");
+}
+
+.lt-bottom-nav a[href="terms-conditions.html"]::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='13' y2='17'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='8' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='13' y2='17'/%3E%3C/svg%3E");
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"]:hover,
+.lt-bottom-nav a[href="privacy-policy.html"]:focus-visible,
+.lt-bottom-nav a[href="terms-conditions.html"]:hover,
+.lt-bottom-nav a[href="terms-conditions.html"]:focus-visible {
+  background: var(--lt-accent);
+  border-color: var(--lt-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -12px rgba(232, 98, 44, 0.75);
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"][aria-current="page"],
+.lt-bottom-nav a[href="terms-conditions.html"][aria-current="page"] {
+  background: var(--lt-accent);
+  border-color: var(--lt-accent);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -12px rgba(232, 98, 44, 0.75);
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"]:hover::before,
+.lt-bottom-nav a[href="privacy-policy.html"]:focus-visible::before,
+.lt-bottom-nav a[href="privacy-policy.html"][aria-current="page"]::before,
+.lt-bottom-nav a[href="terms-conditions.html"]:hover::before,
+.lt-bottom-nav a[href="terms-conditions.html"]:focus-visible::before,
+.lt-bottom-nav a[href="terms-conditions.html"][aria-current="page"]::before {
+  background-color: #ffffff;
+}
+
+.lt-bottom-nav a[href="privacy-policy.html"] + span {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-bottom-nav a[href="privacy-policy.html"],
+  .lt-bottom-nav a[href="terms-conditions.html"] {
+    transition: none;
+  }
+  .lt-bottom-nav a[href="privacy-policy.html"]:hover,
+  .lt-bottom-nav a[href="terms-conditions.html"]:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lt-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .lt-bottom-nav {
+    justify-content: center;
+  }
+}
+/* --- Column 3: service quick links under the brand blurb --- */
+.lt-services {
+  margin-top: 26px;
+  max-width: 300px;
+}
+.lt-services-title {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lt-text);
+}
+.lt-services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lt-services-list a {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--lt-border);
+  border-radius: 999px;
+  background: var(--lt-panel);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--lt-muted);
+  text-decoration: none;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.lt-services-list a:hover,
+.lt-services-list a:focus-visible {
+  color: var(--lt-text);
+  border-color: var(--lt-accent);
+  background: rgba(232, 98, 44, 0.12);
+}
+
+.lt-bottom-mark {
+  overflow: hidden;
+}
+
+.lt-bottom-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Phones: drop the "|" separators (they strand at line ends) and space the links evenly */
+@media (max-width: 575px) {
+  .lt-bottom-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 14px;
+  }
+  .lt-bottom-nav > span { display: none; }
+  .lt-contact-value { overflow-wrap: break-word; }
+}
+
+/* very small phones: let a long email wrap rather than overflow */
+@media (max-width: 360px) {
+  .lt-footer .lt-contact-email,
+  .lt-footer .lt-phone-row { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Unified 4-column footer + trust items */
+.lt-social-icons-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.lt-social-icons-row .lt-social-icon {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lt-social-icons-row a:hover .lt-social-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(234, 90, 6, 0.35);
+}
+
+.lt-grid {
+  align-items: stretch;
+}
+
+.lt-grid .lt-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.lt-grid .lt-contact-list {
+  min-height: 90px;
+  margin-bottom: 24px;
+}
+
+.lt-col-trust {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lt-col-trust .lt-feature {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding: 8px 12px;
+  margin: 0 -12px;
+  gap: 14px;
+}
+
+.lt-col-trust .lt-feature-icon {
+  width: 42px;
+  height: 42px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .lt-grid .lt-contact-list {
+    min-height: auto;
+    margin-bottom: 12px;
+  }
+  .lt-col-trust {
+    margin-top: 12px;
+  }
+}

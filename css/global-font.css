@@ -1,0 +1,127 @@
+@import url('cassandra-font.css');
+/* ==========================================================================
+   Global font family override - Montserrat
+   --------------------------------------------------------------------------
+   Applies "Montserrat", sans-serif to every text element site-wide.
+   Nothing else is changed: no sizes, weights, colors, spacing or layout.
+   Icon fonts (Font Awesome, Linearicons, Swiper, Material Symbols) are
+   re-asserted below so all icons keep rendering as icons.
+   Load this file LAST in the <head> of every page.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+/* --- Re-point every font-family custom property used across the site --- */
+:root {
+  --font-primary: Montserrat, sans-serif;
+  --body-font-family: Montserrat, sans-serif;
+  --heading-font-family: Montserrat, sans-serif;
+  --sec-title-font-family: Montserrat, sans-serif;
+  --sec-title-subtitle-font-family: Montserrat, sans-serif;
+
+  --font-sans: Montserrat, sans-serif;
+  --font-serif: Montserrat, sans-serif;
+
+  --tm-sans: Montserrat, sans-serif;
+  --tm-serif: Montserrat, sans-serif;
+
+  --pf-display: Montserrat, sans-serif;
+  --pf-body: Montserrat, sans-serif;
+  --pf-label: Montserrat, sans-serif;
+
+  --dp-serif: Montserrat, sans-serif;
+  --dp-mono: Montserrat, sans-serif;
+
+  --gd-font-serif: Montserrat, sans-serif;
+  --gd-font-sans: Montserrat, sans-serif;
+
+  --wx-display: Montserrat, sans-serif;
+  --wx-sans: Montserrat, sans-serif;
+
+  --seo-font-heading: Montserrat, sans-serif;
+  --seo-font-body: Montserrat, sans-serif;
+
+  --gm-font: Montserrat, sans-serif;
+  --jbs-font: Montserrat, sans-serif;
+  --ag-sans: Montserrat, sans-serif;
+
+  --bs-font-sans-serif: Montserrat, sans-serif;
+  --bs-font-monospace: Montserrat, sans-serif;
+}
+
+/* --- Apply Montserrat to the entire website --- */
+html,
+body,
+body *,
+input,
+textarea,
+select,
+button,
+option {
+  font-family: Montserrat, sans-serif !important;
+}
+
+/* --- Keep icon fonts as icon fonts -------------------------------------- */
+
+/* Font Awesome 6 (solid / regular / light / thin / classic / sharp).
+   "Pro" is the locally hosted kit; "Free" is the CDN kit used by
+   getit-3d.html, so both are listed and whichever is loaded wins. */
+.fa,
+.fas,
+.far,
+.fal,
+.fat,
+.fa-solid,
+.fa-regular,
+.fa-light,
+.fa-thin,
+.fa-classic,
+.fa-sharp,
+[class^="fa-"],
+[class*=" fa-"] {
+  font-family: var(--fa-style-family, "Font Awesome 6 Pro"), "Font Awesome 6 Free" !important;
+}
+
+/* Font Awesome 6 Brands */
+.fab,
+.fa-brands {
+  font-family: "Font Awesome 6 Brands" !important;
+}
+
+/* Font Awesome 6 Duotone */
+.fad,
+.fa-duotone {
+  font-family: "Font Awesome 6 Duotone" !important;
+}
+
+/* Linearicons */
+.lnr,
+[class^="lnr-"],
+[class*=" lnr-"] {
+  font-family: "linearicons-free" !important;
+}
+
+/* Google Material Symbols */
+.material-symbols-outlined,
+.material-icons {
+  font-family: "Material Symbols Outlined" !important;
+}
+
+/* Cassandra Cursive Font loaded via cassandra-font.css */
+
+
+.font-cassandra,
+[style*="Cassandra"],
+[style*="cassandra"] {
+  font-family: 'Cassandra', 'Caveat', cursive !important;
+  font-style: italic !important;
+}
+
+.gm-hero__seen,
+.gm-hero__remembered,
+.gm-hero__heading span,
+.gm-hero__heading .lt-heading-accent {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+}
