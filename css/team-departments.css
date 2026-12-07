@@ -2109,3 +2109,37 @@
     max-width: 320px;
   }
 }
+
+/* Custom AOS deck-of-cards swipe animation for Creative / Design plates */
+[data-aos="deck-swipe"] {
+  opacity: 0;
+  transform: translate3d(-48px, 24px, 0) rotate(-8deg) scale(0.92);
+  transition-property: transform, opacity;
+}
+
+[data-aos="deck-swipe"].aos-animate {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+/* Mobile responsive typography across all team department sections */
+@media (max-width: 640px) {
+  .dp__no { font-size: 28px; }
+  .dp__kicker { font-size: 10px; letter-spacing: 2px; }
+  .sm__title, .vd__title, .cr__title, .ts__title, .bz__title {
+    font-size: clamp(24px, 7vw, 32px);
+    line-height: 1.12;
+  }
+  .sm__sub, .vd__sub, .cr__sub, .bz__sub {
+    font-size: 13.5px;
+    line-height: 1.55;
+    text-align: justify;
+  }
+  .sm-story__name { font-size: 14px; }
+  .sm-story__role { font-size: 9.5px; }
+  .vd-card__name { font-size: 15px; }
+  .vd-card__role { font-size: 9.5px; }
+  .cr-plate__name { font-size: 16px; }
+  .ts-card__name { font-size: 1.05rem; }
+  .ts-card__role { font-size: 0.72rem; }
+}

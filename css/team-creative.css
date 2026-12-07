@@ -666,3 +666,14 @@
 @media (min-width: 861px) {
   .cm__stage--wrap { flex-wrap: wrap; row-gap: calc(140 * var(--cm-u)); }
 }
+
+/* Mobile responsive typography for Website Developers section */
+@media (max-width: 640px) {
+  .cm { padding-top: 56px; padding-bottom: 64px; }
+  .cm__eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .cm__title { font-size: clamp(26px, 7.5vw, 34px); line-height: 1.08; }
+  .cm__title .dp__no { font-size: 28px; }
+  .cm__lead { font-size: 13.5px; line-height: 1.5; }
+  .cm-card__name { font-size: 17px; }
+  .cm-card__role { font-size: 10.5px; }
+}
