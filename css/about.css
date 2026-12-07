@@ -85,7 +85,7 @@
   font-size: 85px;
   line-height: 1.05;
   padding-left: 0;
-  padding-bottom: 15px;
+  /* padding-bottom: 15px; */
   letter-spacing: 5px;
 }
 
@@ -512,7 +512,7 @@
   }
 
   .about-stage {
-    aspect-ratio: 620 / 780;
+    /* aspect-ratio: 620 / 780; */
   }
 
   .about-card--leads {
@@ -550,7 +550,7 @@
    "Leads" was doing before. */
 @media (max-width: 560px) {
   .about-stage {
-    aspect-ratio: 620 / 940;
+    /* aspect-ratio: 620 / 940; */
     font-size: clamp(9px, 3vw, 12px);
     margin-top: 16px;
   }
@@ -758,8 +758,9 @@ h2.gm-sec-title--on-light {
 
 @media (max-width: 560px) {
   .about-person {
-    padding-left: 0;
+    /* padding-left: 0; */
     padding-right: 0;
+    padding-left: 40px !important;
   }
 }
 
