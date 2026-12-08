@@ -23,7 +23,7 @@
     '#gm-preloader{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;' +
       'justify-content:center;background:' + BG + ';cursor:pointer;transition:opacity .45s ease,visibility .45s}' +
     '#gm-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}' +
-    '#gm-preloader canvas{width:min(92vw,720px,150vh);aspect-ratio:16/9;height:auto}' +
+    '#gm-preloader canvas{width:min(72vw,340px,80vh);aspect-ratio:16/9;height:auto}' +
     'html.gm-loading,html.gm-loading body{overflow:hidden!important}';
   (document.head || root).appendChild(style);
 
