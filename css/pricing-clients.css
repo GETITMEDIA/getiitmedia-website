@@ -2193,3 +2193,13 @@ body,
     bottom: 96px;
   }
 }
+
+/* SEO card on phones: bigger picture and shorter card, so no gap above the points */
+@media (max-width: 767px) {
+  .poster-price-card.poster-price-card--seo { min-height: 630px; }
+  .poster-price-card.poster-price-card--seo .poster-card__visual {
+    top: 150px;
+    width: 90%;
+    max-width: 310px;
+  }
+}

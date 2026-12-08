@@ -27,6 +27,9 @@
     'html.gm-loading,html.gm-loading body{overflow:hidden!important}';
   (document.head || root).appendChild(style);
 
+  /* the logo animation plays on the home page only; other pages get no preloader */
+  if (!/\/(index(\.html)?)?$/i.test(location.pathname)) return;
+
   var box = document.createElement('div');
   box.id = 'gm-preloader';
   box.setAttribute('aria-hidden', 'true');
