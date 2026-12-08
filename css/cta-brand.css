@@ -248,7 +248,7 @@
   .cta13-section { padding: clamp(48px, 8vw, 72px) clamp(18px, 4vw, 32px); }
   /* the chip is too small for a caption at this size - icon only */
   .cta13-badge > span:not(.cta13-badge__glow) { display: none; }
-  .cta13-badge { width: clamp(54px, 8vw, 70px); height: clamp(54px, 8vw, 70px); padding: 0; border-radius: 20px; }
+  .cta13-badge { width: clamp(54px, 8vw, 70px); height: clamp(54px, 8vw, 70px); padding: 0; gap: 0; border-radius: 20px; }
   .cta13-badge svg { width: clamp(24px, 4.2vw, 34px); height: clamp(24px, 4.2vw, 34px); }
   .cta13-badge__glow { width: clamp(32px, 5.6vw, 46px); filter: blur(6px); }
   .cta13-badge--ig { top: 6%; left: 3%; }

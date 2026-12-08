@@ -2103,3 +2103,93 @@ body,
 .poster-pill-text {
   padding: 10px 0;
 }
+
+/* ---------- Phone fixes (keep at the end of this file) ---------- */
+@media (max-width: 767px) {
+  /* orange icon block always as tall as its bullet */
+  .poster-price-card .poster-pill-item { align-items: stretch; }
+  .poster-price-card .poster-pill-item .poster-pill-icon {
+    height: auto !important;
+    margin: 0 !important;
+    align-self: stretch !important;
+  }
+  .poster-price-card .poster-pill-item .poster-pill-text { align-self: center; }
+
+  /* GMB + SEO cards: bullets sit down in the empty space above "Get a Quote" */
+  .poster-price-card.poster-price-card--gmb .poster-card__body,
+  .poster-price-card.poster-price-card--seo .poster-card__body {
+    bottom: 82px;
+    justify-content: flex-end;
+  }
+  .poster-price-card.poster-price-card--gmb .poster-pill-item {
+    min-height: 54px !important;
+  }
+
+  /* website + app cards: points a little lower, clear of the picture */
+  .poster-price-card.poster-price-card--web-1 .poster-card__body,
+  .poster-price-card.poster-price-card--web-2 .poster-card__body,
+  .poster-price-card.poster-price-card--web-3 .poster-card__body,
+  .poster-price-card.poster-price-card--mobile-app .poster-card__body {
+    bottom: 76px;
+    justify-content: flex-end;
+  }
+
+  /* "Our Network" heading block centred */
+  .network-section .col-lg-5 { text-align: center; }
+  .network-section .network-title__line,
+  .network-section .network-desc { margin-left: auto; margin-right: auto; }
+}
+
+/* E-commerce card on phones: wide picture on top, points in two columns below */
+@media (max-width: 767px) {
+  .poster-price-card.poster-price-card--web-4 { min-height: 800px !important; }
+  .poster-price-card.poster-price-card--web-4 .poster-card__visual {
+    top: 170px !important;
+    bottom: auto !important;
+    left: 14px !important;
+    right: auto !important;
+    width: calc(100% - 28px) !important;
+    height: auto !important;
+    max-width: none !important;
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(15, 15, 20, 0.14);
+  }
+  .poster-price-card.poster-price-card--web-4 .poster-card__body {
+    top: 170px;
+    left: 14px;
+    right: 14px;
+    bottom: 76px;
+    justify-content: flex-end;
+  }
+  .poster-price-card.poster-price-card--web-4 .poster-pill-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+  }
+  .poster-price-card.poster-price-card--web-4 .poster-pill-text {
+    font-size: 0.62rem !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* very narrow phones: slimmer icon block, "Get a Quote" on one line */
+@media (max-width: 359px) {
+  .poster-price-card .poster-pill-item .poster-pill-icon { width: 30px !important; }
+  .poster-price-card .poster-pill-item { gap: 6px; padding-right: 6px !important; }
+  .poster-price-card .poster-card__btn { white-space: nowrap; padding-left: 16px; padding-right: 16px; }
+}
+
+/* large phones: the "Get a Quote" button is taller here */
+@media (min-width: 576px) and (max-width: 767px) {
+  .poster-price-card.poster-price-card--gmb .poster-card__body,
+  .poster-price-card.poster-price-card--seo .poster-card__body,
+  .poster-price-card.poster-price-card--web-1 .poster-card__body,
+  .poster-price-card.poster-price-card--web-2 .poster-card__body,
+  .poster-price-card.poster-price-card--web-3 .poster-card__body,
+  .poster-price-card.poster-price-card--web-4 .poster-card__body,
+  .poster-price-card.poster-price-card--mobile-app .poster-card__body {
+    bottom: 96px;
+  }
+}

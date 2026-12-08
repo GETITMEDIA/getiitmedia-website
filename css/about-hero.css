@@ -96,6 +96,10 @@
   max-width: 880px;
   text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9);
 }
+/* abouts.html: larger desktop / tablet sizes (phone sizes: responsive-fixes.css) */
+.about-hero__title--lg { font-size: 45px; }
+.about-hero__title--lg > span:not(.is-accent) { font-size: 69px; }
+
 .about-hero__title .is-accent {
   color: #ffffff;
   background: none;
@@ -253,7 +257,6 @@
 @media (max-width: 767px) {
   .about-hero { padding: 110px 0 40px; }
   .about-hero__breadcrumb { margin-bottom: 20px; }
-  .about-hero__title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
   .about-hero__outline-text { font-size: clamp(2.4rem, 16vw, 4rem); }
   .about-hero__object { width: 56vw; height: 56vw; }
 }

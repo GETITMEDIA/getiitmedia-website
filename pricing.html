@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8">
+  <script src="js/preloader.js"></script><script src="js/shimmer.js"></script>
   <title>Pricing Plans | GetIt Media Solutions Pondicherry</title>
   <meta name="description"
     content="Transparent pricing plans from GetIt Media Solutions in Pondicherry for Google Business Profile, Google SEO, and Google Ads Management.">
@@ -536,8 +537,11 @@
           <div class="col-lg-4 col-md-6">
             <div class="poster-price-card poster-price-card--web-4 poster-price-card--featured" data-aos="fade-left"
               data-aos-delay="200">
-              <img class="poster-card__visual" data-aos="zoom-in" data-aos-delay="150"
-                src="images/pricing/e-commerce-light-dissolve.png" alt="E-Commerce website illustration" loading="lazy">
+              <picture>
+                <source media="(max-width: 767px)" srcset="images/pricing/e-comm-mob.png">
+                <img class="poster-card__visual" data-aos="zoom-in" data-aos-delay="150"
+                  src="images/pricing/e-commerce-light-dissolve.png" alt="E-Commerce website illustration" loading="lazy">
+              </picture>
               <div class="poster-card__full-header">
                 <h3 class="poster-card__title">E-Commerce<br>Website</h3>
                 <div class="poster-card__meta-row">
@@ -1163,6 +1167,7 @@
   <script src="js/custom-gsap.js"></script>
   <script src="js/script.js?v=20260921"></script>
   <script src="js/navbar.js"></script>
+<script src="js/mobile-type-scale.js" defer></script>
 </body>
 
 </html>

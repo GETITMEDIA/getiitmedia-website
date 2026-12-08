@@ -173,6 +173,8 @@
     box-shadow: 0 0 35px rgba(0, 240, 255, 0.5);
     transform: translateY(-2px);
   }
+  /* responsive: GSAP parks the service cards off-screen before they slide in; clip so the page never scrolls sideways */
+  .scroll-section { overflow-x: clip; }
 </style>
 <!-- Scroll reveal system -->
 <link href="css/scroll-anim.css" rel="stylesheet">
@@ -211,7 +213,7 @@
     </a>
 
     <!-- Desktop Navigation Links -->
-    <nav class="hidden md:flex items-center gap-8 font-label-tech text-xs tracking-widest uppercase text-slate-300">
+    <nav class="hidden lg:flex items-center gap-6 xl:gap-8 font-label-tech text-xs tracking-widest uppercase text-slate-300">
       <a href="#sec-intro" class="hover:text-cyan-400 transition-colors">01. Intro</a>
       <a href="#sec-marketing" class="hover:text-cyan-400 transition-colors">02. Capabilities</a>
       <a href="#sec-services" class="hover:text-cyan-400 transition-colors">03. Services</a>

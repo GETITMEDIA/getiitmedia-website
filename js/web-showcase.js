@@ -511,6 +511,55 @@
      value is eased every frame rather than set on scroll, which keeps it
      smooth on a trackpad.
      =================================================================== */
+  /* Phone-only auto glide for the "In Motion" rails: each rail scrolls
+     slowly back and forth (rail A one way, rail B the other). Native swipe
+     still works; touching a rail pauses it, and it resumes from wherever the
+     visitor left it. Runs only while the section is on screen. */
+  function glideRails(rails, section) {
+    var SPEED = 36;                       /* px per second */
+    var visible = !('IntersectionObserver' in window);
+    var lanes = rails.map(function (el) {
+      var dir = el.getAttribute('data-dir') === 'left' ? -1 : 1;
+      el.style.scrollSnapType = 'none';   /* snap would fight the glide */
+      return { el: el, dir: dir, pos: null, hold: 0 };
+    });
+
+    lanes.forEach(function (l) {
+      function pause() { l.hold = Infinity; }
+      function resume() { l.hold = performance.now() + 2500; l.pos = l.el.scrollLeft; }
+      l.el.addEventListener('touchstart', pause, { passive: true });
+      l.el.addEventListener('touchend', resume, { passive: true });
+      l.el.addEventListener('touchcancel', resume, { passive: true });
+      l.el.addEventListener('pointerdown', pause);
+      l.el.addEventListener('pointerup', resume);
+    });
+
+    if (!visible) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+      }).observe(section);
+    }
+
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (visible && isMobile()) {
+        lanes.forEach(function (l) {
+          var max = l.el.scrollWidth - l.el.clientWidth;
+          if (max <= 0 || now < l.hold) return;
+          if (l.pos === null) l.pos = l.dir < 0 ? max : 0;
+          l.pos += SPEED * dt * l.dir;
+          if (l.pos >= max) { l.pos = max; l.dir = -1; }
+          if (l.pos <= 0) { l.pos = 0; l.dir = 1; }
+          l.el.scrollLeft = l.pos;
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   (function motion() {
     var section = document.querySelector('.wx-motion');
     if (!section) return;
@@ -519,8 +568,11 @@
     var bg = section.querySelector('.wx-motion__bg');
     if (!rails.length) return;
 
-    /* phone and reduced-motion layouts swipe natively — leave them be */
-    if (env.reduced || isMobile()) return;
+    /* phone and reduced-motion layouts swipe natively. On phones the rails
+       also glide on their own (the section is "In Motion"), so they no
+       longer sit still half off-screen; a touch pauses the glide. */
+    if (env.reduced) return;
+    if (isMobile()) { glideRails(rails, section); return; }
 
     var cur = 0;      /* eased scroll progress, 0..1 */
     var drive = 0;    /* the longest rail's travel, which sizes the section */
