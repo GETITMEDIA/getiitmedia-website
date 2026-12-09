@@ -2171,8 +2171,7 @@ body,
   width: calc(100% - 28px) !important;
   height: auto !important;
   max-width: none !important;
-  border-radius: 12px;
-  box-shadow: 0 8px 22px rgba(15, 15, 20, 0.14);
+  box-shadow: none !important;
 }
 
 .poster-price-card.poster-price-card--web-4 .poster-card__body {
