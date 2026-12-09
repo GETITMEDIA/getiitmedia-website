@@ -812,3 +812,26 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
   /* round "Start a project" button centred under the links */
   .pf-cta__row .pf-magnet { align-self: center; margin-left: auto; margin-right: auto; }
 }
+
+/* Clear visual separation between sections on index.html */
+.about {
+  background: #0d0e13 !important;
+  border-top: 1px solid rgba(234, 90, 6, 0.2);
+}
+
+.choose-section,
+.why-choose-section,
+section[class*="choose"] {
+  background: #0d0e13 !important;
+  border-top: 1px solid rgba(234, 90, 6, 0.16);
+}
+
+.testimonial-section,
+section[class*="testimonial"] {
+  background: #07080c !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lt-footer {
+  border-top: 1px solid rgba(234, 90, 6, 0.22);
+}
