@@ -164,9 +164,23 @@
 </script>
 
 <!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-primary-container: #f26522;
+    --color-agency-orange-bright: #FF6B35;
+    --color-agency-orange-glow: rgba(242, 101, 34, 0.18);
+    --color-obsidian-base: #08090d;
+    --color-obsidian-surface-1: #0f1117;
+    --color-obsidian-surface-2: #161922;
+    --color-canvas-pure: #FFFFFF;
+    --color-canvas-light: #F8FAFC;
+    --color-metric-emerald: #10B981;
+  }
+</style>
 <script id="tailwind-config">
-    tailwind.config = {
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
       darkMode: "class",
       theme: {
         extend: {
@@ -230,6 +244,7 @@
         }
       }
     };
+    }
   </script>
 <style>
     @layer base {
@@ -428,7 +443,7 @@
         <div class="navbar__actions">
           <a href="contact.html" class="btn-contact header-btn-main">
             <span class="header-theme-btn">Contact Us</span>
-            <span class="header-btn-arrow-right"><i class="fa-regular fa-arrow-right"></i></span>
+            <span class="header-btn-arrow-right"><i class="fa-solid fa-arrow-right"></i></span>
           </a>
           <button type="button" class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
         </div>
@@ -452,7 +467,7 @@
         </ul>
         <a href="contact.html" class="btn-contact btn-contact--mobile header-btn-main">
           <span class="header-theme-btn">Contact Us</span>
-          <span class="header-btn-arrow-right"><i class="fa-regular fa-arrow-right"></i></span>
+          <span class="header-btn-arrow-right"><i class="fa-solid fa-arrow-right"></i></span>
         </a>
       </nav>
     </aside>
@@ -762,9 +777,9 @@
 </p>
 
 <!-- Interactive Comparison Toggle Switcher -->
-<div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-zinc-100 border border-zinc-200 mt-6 shadow-inner" id="compareToggle" data-aos="fade-up" data-aos-delay="400">
-  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all text-zinc-500 hover:text-zinc-800 btn-magnetic" onclick="switchCompareView('old', this)" id="btnOld">Others Agencies</button>
-  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all bg-[#111318] text-white shadow-md btn-magnetic" onclick="switchCompareView('engine', this)" id="btnEngine">Getit Growth Engine</button>
+<div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#111318] border border-zinc-800 mt-6 shadow-inner" id="compareToggle" data-aos="fade-up" data-aos-delay="400">
+  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all text-zinc-400 hover:text-white btn-magnetic" onclick="switchCompareView('old', this)" id="btnOld">Others Agencies</button>
+  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all bg-[#f26522] text-white shadow-md btn-magnetic" onclick="switchCompareView('engine', this)" id="btnEngine">Getit Growth Engine</button>
 </div>
 </div>
 
@@ -1850,7 +1865,8 @@ See every click, lead, conversation, and conversion as it happens.
     const engineCard = document.getElementById('cardGrowthEngine');
     const btnEngine = document.getElementById('btnEngine');
     const btnOld = document.getElementById('btnOld');
-    const activeBtn = "px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all bg-[#111318] text-white shadow-md btn-magnetic";
+    const activeBtn = "px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all bg-[#f26522] text-white shadow-md btn-magnetic";
+    const idleBtn = "px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all text-zinc-400 hover:text-white btn-magnetic";
     const idleBtn = "px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all text-zinc-500 hover:text-zinc-800 bg-transparent btn-magnetic";
 
     const showOld = view === 'old';
