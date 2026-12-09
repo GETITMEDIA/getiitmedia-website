@@ -177,6 +177,24 @@
     --color-canvas-light: #F8FAFC;
     --color-metric-emerald: #10B981;
   }
+  #compareToggle .compare-tab {
+    background: transparent !important;
+    color: #a1a1aa !important;
+    border: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 2;
+  }
+  #compareToggle .compare-tab:hover {
+    color: #ffffff !important;
+  }
+  #compareToggle .compare-tab.is-active {
+    background: #f26522 !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(242, 101, 34, 0.35) !important;
+  }
 </style>
 <script id="tailwind-config">
     if (typeof tailwind !== 'undefined') {
@@ -777,9 +795,9 @@
 </p>
 
 <!-- Interactive Comparison Toggle Switcher -->
-<div class="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#111318] border border-zinc-800 mt-6 shadow-inner" id="compareToggle" data-aos="fade-up" data-aos-delay="400">
-  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all text-zinc-400 hover:text-white btn-magnetic" onclick="switchCompareView('old', this)" id="btnOld">Others Agencies</button>
-  <button class="px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all bg-[#f26522] text-white shadow-md btn-magnetic" onclick="switchCompareView('engine', this)" id="btnEngine">Getit Growth Engine</button>
+<div class="relative z-50 inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#111318] border border-zinc-800 mt-6 shadow-inner" id="compareToggle" data-aos="fade-up" data-aos-delay="400">
+  <button type="button" class="compare-tab px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all btn-magnetic" id="btnOld">Others Agencies</button>
+  <button type="button" class="compare-tab is-active px-5 py-2.5 rounded-xl font-label-caps text-xs uppercase font-bold transition-all btn-magnetic" id="btnEngine">Getit Growth Engine</button>
 </div>
 </div>
 
@@ -1884,8 +1902,8 @@ See every click, lead, conversation, and conversion as it happens.
     dimmed.style.filter = 'grayscale(1)';
     dimmed.style.boxShadow = 'none';
 
-    btnOld.className = showOld ? activeBtn : idleBtn;
-    btnEngine.className = showOld ? idleBtn : activeBtn;
+    btnOld.classList.toggle('is-active', showOld);
+    btnEngine.classList.toggle('is-active', !showOld);
 
     // On mobile the cards are stacked, so bring the chosen one into view
     if (btn && window.innerWidth < 1024) {
@@ -1893,7 +1911,13 @@ See every click, lead, conversation, and conversion as it happens.
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => switchCompareView('engine'));
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnOld = document.getElementById('btnOld');
+    const btnEngine = document.getElementById('btnEngine');
+    if (btnOld) btnOld.addEventListener('click', () => switchCompareView('old', btnOld));
+    if (btnEngine) btnEngine.addEventListener('click', () => switchCompareView('engine', btnEngine));
+    switchCompareView('engine');
+  });
 
   // Telemetry Tab Switcher & Chart Animation
   function switchTelemetryTab(tab, btn) {
@@ -1955,5 +1979,42 @@ See every click, lead, conversation, and conversion as it happens.
 </script>
 <script src="js/navbar.js"></script>
 <script src="js/mobile-type-scale.js" defer></script>
+<script>
+  (function () {
+    function applyCompareTab(view) {
+      var oldCard = document.getElementById('cardOldWay');
+      var engineCard = document.getElementById('cardGrowthEngine');
+      var btnOld = document.getElementById('btnOld');
+      var btnEngine = document.getElementById('btnEngine');
+      if (!oldCard || !engineCard || !btnOld || !btnEngine) return;
+
+      var showOld = view === 'old';
+      var selected = showOld ? oldCard : engineCard;
+      var dimmed = showOld ? engineCard : oldCard;
+
+      selected.style.transition = 'opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease';
+      dimmed.style.transition = 'opacity 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease';
+
+      selected.style.opacity = '1';
+      selected.style.filter = 'none';
+      selected.style.boxShadow = showOld
+        ? '0 0 0 3px rgba(239,68,68,0.85), 0 20px 50px -12px rgba(239,68,68,0.35)'
+        : '0 0 0 3px rgba(242,101,34,0.9), 0 20px 50px -12px rgba(242,101,34,0.35)';
+
+      dimmed.style.opacity = '0.4';
+      dimmed.style.filter = 'grayscale(1)';
+      dimmed.style.boxShadow = 'none';
+
+      btnOld.classList.toggle('is-active', showOld);
+      btnEngine.classList.toggle('is-active', !showOld);
+    }
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('#btnOld, #btnEngine');
+      if (!btn) return;
+      applyCompareTab(btn.id === 'btnOld' ? 'old' : 'engine');
+    });
+  })();
+</script>
 </body>
 </html>
