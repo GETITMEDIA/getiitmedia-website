@@ -835,3 +835,55 @@ section[class*="testimonial"] {
 .lt-footer {
   border-top: 1px solid rgba(234, 90, 6, 0.22);
 }
+
+/* Mobile drawer: make every menu link & service item full-width clickable edge-to-edge, above floating WhatsApp */
+.mobile-menu {
+  z-index: 999999 !important;
+}
+
+.mobile-overlay {
+  z-index: 999998 !important;
+}
+
+.mobile-nav {
+  padding: 10px 0 28px !important;
+  width: 100% !important;
+}
+
+.mobile-list {
+  width: 100% !important;
+}
+
+.mobile-list > li {
+  display: block !important;
+  width: 100% !important;
+}
+
+.mobile-link {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  padding: 15px 24px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+
+.mobile-accordion__panel {
+  width: 100% !important;
+}
+
+.mobile-service {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 12px 24px 12px 36px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+
+.mobile-menu .btn-contact.btn-contact--mobile {
+  margin-left: 20px;
+  margin-right: 20px;
+  width: calc(100% - 40px) !important;
+}

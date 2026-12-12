@@ -46,14 +46,25 @@ body,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 16px;
+  font-size: 54px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 767px) {
+  .gmb-pricing-header__title--highlight {
+    font-size: 36px;
+    gap: 10px;
+  }
 }
 
 .gmb-pricing-header__title--highlight .title-highlight-text {
-  background: linear-gradient(135deg, #d9480f 0%, #ea5a06 50%, #ff7a29 100%);
+  background: linear-gradient(135deg, #d9480f 0%, #ea5a06 45%, #ff8c29 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 3px 10px rgba(234, 90, 6, 0.28));
 }
 
 .title-spark {
@@ -839,7 +850,7 @@ body,
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 18px;
+  /* margin-top: 18px; */
   flex-wrap: wrap;
 }
 
@@ -1833,6 +1844,15 @@ body,
   justify-content: flex-start;
 }
 
+.poster-price-card--web-1,
+.poster-price-card--web-2,
+.poster-price-card--web-3,
+.poster-price-card--web-1 *,
+.poster-price-card--web-2 *,
+.poster-price-card--web-3 * {
+  font-family: 'Nunito', sans-serif !important;
+}
+
 .poster-price-card--web-1 .poster-pill-list,
 .poster-price-card--web-2 .poster-pill-list,
 .poster-price-card--web-3 .poster-pill-list,
@@ -1864,6 +1884,15 @@ body,
     left: 14px;
     right: 14px;
     bottom: 11%;
+  }
+
+  .poster-price-card--web-1,
+  .poster-price-card--web-2,
+  .poster-price-card--web-3,
+  .poster-price-card--web-1 *,
+  .poster-price-card--web-2 *,
+  .poster-price-card--web-3 * {
+    font-family: 'Nunito', sans-serif !important;
   }
 
   .poster-price-card--web-1 .poster-pill-list,
@@ -1931,6 +1960,15 @@ body,
 
   .poster-price-card--gmb .poster-pill-list,
   .poster-price-card--seo .poster-pill-list,
+  .poster-price-card--web-1,
+  .poster-price-card--web-2,
+  .poster-price-card--web-3,
+  .poster-price-card--web-1 *,
+  .poster-price-card--web-2 *,
+  .poster-price-card--web-3 * {
+    font-family: 'Nunito', sans-serif !important;
+  }
+
   .poster-price-card--web-1 .poster-pill-list,
   .poster-price-card--web-2 .poster-pill-list,
   .poster-price-card--web-3 .poster-pill-list,
@@ -1974,6 +2012,15 @@ body,
 
   .poster-price-card--gmb .poster-pill-list,
   .poster-price-card--seo .poster-pill-list,
+  .poster-price-card--web-1,
+  .poster-price-card--web-2,
+  .poster-price-card--web-3,
+  .poster-price-card--web-1 *,
+  .poster-price-card--web-2 *,
+  .poster-price-card--web-3 * {
+    font-family: 'Nunito', sans-serif !important;
+  }
+
   .poster-price-card--web-1 .poster-pill-list,
   .poster-price-card--web-2 .poster-pill-list,
   .poster-price-card--web-3 .poster-pill-list,
@@ -2213,6 +2260,26 @@ body,
   }
 }
 
+.poster-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.poster-social-icons span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fa5e32 0%, #ff8c29 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  box-shadow: 0 4px 10px rgba(250, 94, 50, 0.22);
+}
+
 /* large phones: the "Get a Quote" button is taller here */
 @media (min-width: 576px) and (max-width: 767px) {
 
@@ -2237,5 +2304,353 @@ body,
     top: 150px;
     width: 90%;
     max-width: 310px;
+  }
+}
+
+/* Website cards only: 1-column full-width pricing points without icon box + 2px #FA5E32 bottom border */
+.poster-price-card--web-1,
+.poster-price-card--web-2,
+.poster-price-card--web-3,
+.poster-price-card--web-1 *,
+.poster-price-card--web-2 *,
+.poster-price-card--web-3 * {
+  font-family: 'Nunito', sans-serif !important;
+}
+
+.poster-price-card--web-1 .poster-pill-list,
+.poster-price-card--web-2 .poster-pill-list,
+.poster-price-card--web-3 .poster-pill-list {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+.poster-price-card--web-1 .poster-pill-icon,
+.poster-price-card--web-2 .poster-pill-icon,
+.poster-price-card--web-3 .poster-pill-icon {
+  display: none !important;
+}
+
+.poster-price-card--web-1 .poster-pill-item,
+.poster-price-card--web-2 .poster-pill-item,
+.poster-price-card--web-3 .poster-pill-item {
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.poster-price-card--web-1 .poster-pill-item::before,
+.poster-price-card--web-2 .poster-pill-item::before,
+.poster-price-card--web-3 .poster-pill-item::before {
+  content: "";
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid #FA5E32;
+  margin-top: 0 !important;
+}
+
+.poster-price-card--web-1 .poster-pill-text,
+.poster-price-card--web-2 .poster-pill-text,
+.poster-price-card--web-3 .poster-pill-text {
+  width: 100%;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left;
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+
+/* Commercial Ad Film Workflow Card */
+.ad-film-details-card {
+  height: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(250, 94, 50, 0.25);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 12px 36px rgba(15, 15, 20, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ad-film-details-card__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fa5e32;
+  background: rgba(250, 94, 50, 0.1);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.ad-film-details-card__title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #16161a;
+  margin: 0;
+}
+
+.ad-film-stage {
+  height: 100%;
+  background: #fffaf7;
+  border: 1px solid rgba(250, 94, 50, 0.2);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.ad-film-stage__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ad-film-stage__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fa5e32, #ff8c29);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ad-film-stage__title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #16161a;
+  margin: 0;
+}
+
+.ad-film-stage__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  font-size: 14px;
+  color: #3a3a44;
+}
+
+.ad-film-stage__list i {
+  color: #fa5e32;
+  margin-right: 6px;
+}
+
+/* Keep first 2 pricing cards (--gmb & --seo) matching desktop layout on mobile */
+@media (max-width: 767px) {
+  .poster-price-card--gmb .poster-card__visual,
+  .poster-price-card--seo .poster-card__visual {
+    top: 26% !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .poster-price-card--gmb .poster-card__visual {
+    top: 151px !important;
+    width: 80% !important;
+  }
+
+  .poster-price-card--seo .poster-card__visual {
+    width: 65% !important;
+  }
+
+  .poster-price-card--gmb .poster-card__body,
+  .poster-price-card--seo .poster-card__body {
+    top: 54% !important;
+    left: 14px !important;
+    right: 14px !important;
+    bottom: 13% !important;
+    justify-content: flex-start !important;
+  }
+
+  .poster-price-card--gmb .poster-pill-list,
+  .poster-price-card--seo .poster-pill-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+}
+
+/* Remove mobile dark gradient overlay on first 3 pricing cards (--gmb, --seo, --ads) */
+@media (max-width: 767px) {
+  .poster-price-card--gmb::before,
+  .poster-price-card--seo::before,
+  .poster-price-card--ads::before {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+}
+
+/* Basic (--web-1) & Dynamic (--web-3) Website cards: anchor points from the bottom on mobile only (desktop stays top-aligned) */
+@media (max-width: 767px) {
+  .poster-price-card--web-1 .poster-card__body,
+  .poster-price-card--web-3 .poster-card__body {
+    top: auto !important;
+    bottom: 36px !important;
+    left: 20px !important;
+    right: 20px !important;
+    justify-content: flex-end !important;
+  }
+}
+
+/* Alternating pricing section backgrounds, dividers & padding */
+.gmb-pricing-section,
+.pricing-section-alt {
+  padding: 72px 0 !important;
+  border-top: 1px solid rgba(22, 22, 26, 0.08);
+}
+
+.gmb-pricing-section {
+  background: #f5f6fa !important;
+}
+
+.pricing-section-alt--white {
+  background: #ffffff !important;
+}
+
+.pricing-section-alt:not(.pricing-section-alt--white) {
+  background: #fff7f3 !important;
+}
+
+@media (max-width: 767px) {
+  .gmb-pricing-section,
+  .pricing-section-alt {
+    padding: 52px 0 !important;
+  }
+}
+
+/* Restore dark readable text colors on mobile for first 3 cards without dark overlay */
+@media (max-width: 767px) {
+  .poster-price-card--gmb .poster-card__title,
+  .poster-price-card--seo .poster-card__title,
+  .poster-price-card--ads .poster-card__title,
+  .poster-price-card--gmb .poster-pill-text,
+  .poster-price-card--seo .poster-pill-text,
+  .poster-price-card--ads .poster-pill-text,
+  .poster-price-card--gmb .poster-location-box,
+  .poster-price-card--seo .poster-location-box,
+  .poster-price-card--ads .poster-location-box {
+    color: #16161a !important;
+  }
+
+  .poster-price-card--gmb .poster-card__price,
+  .poster-price-card--seo .poster-card__price,
+  .poster-price-card--ads .poster-card__price {
+    color: #ea5a06 !important;
+  }
+
+  .poster-price-card--gmb .poster-card__tax,
+  .poster-price-card--seo .poster-card__tax,
+  .poster-price-card--ads .poster-card__tax,
+  .poster-price-card--gmb .poster-card__original,
+  .poster-price-card--seo .poster-card__original,
+  .poster-price-card--ads .poster-card__original {
+    color: #52525b !important;
+  }
+}
+
+/* Mobile App pricing card: remove mobile dark overlay & keep dark readable text */
+@media (max-width: 767px) {
+  .poster-price-card--mobile-app::before {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+  }
+
+  .poster-price-card--mobile-app .poster-card__title,
+  .poster-price-card--mobile-app .poster-pill-text,
+  .poster-price-card--mobile-app .poster-location-box {
+    color: #16161a !important;
+  }
+
+  .poster-price-card--mobile-app .poster-card__price {
+    color: #ea5a06 !important;
+  }
+
+  .poster-price-card--mobile-app .poster-card__tax,
+  .poster-price-card--mobile-app .poster-card__original {
+    color: #52525b !important;
+  }
+}
+
+/* E-Commerce card (--web-4) on mobile: 1-column clean bullet points like Static Website (no icon boxes) */
+@media (max-width: 767px) {
+  .poster-price-card.poster-price-card--web-4 {
+    min-height: 820px !important;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-card__body {
+    top: 395px !important;
+    left: 20px !important;
+    right: 20px !important;
+    bottom: 28px !important;
+    justify-content: flex-start !important;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-pill-list {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-pill-icon {
+    display: none !important;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-pill-item {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-pill-item::before {
+    content: "";
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 3px solid #FA5E32;
+  }
+
+  .poster-price-card.poster-price-card--web-4 .poster-pill-text {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    font-weight: 500 !important;
+    color: #16161a !important;
   }
 }

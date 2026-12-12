@@ -117,6 +117,7 @@
 }
 
 @media (max-width: 575.98px) {
+
   /* minmax(0, 1fr): a plain 1fr column can't shrink below the long email
      address, which pushed the whole footer past the screen edge */
   .lt-grid {
@@ -150,7 +151,8 @@
 /* --- Column 1: Let's Talk --- */
 
 .lt-heading {
-  margin: 0 0 50px; /* was 18px: room for the arrow above the underline */
+  margin: 0 0 50px;
+  /* was 18px: room for the arrow above the underline */
   font-weight: 800;
   font-size: clamp(2.2rem, 3.2vw, 2.9rem);
   line-height: 1.02;
@@ -195,13 +197,28 @@
 }
 
 @keyframes ltArrowLaunch {
-  0%, 100% { transform: translate(0, 0); opacity: 1; }
-  45%      { transform: translate(6px, -4px); opacity: 1; }
-  60%      { transform: translate(9px, -6px); opacity: 0.35; }
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(6px, -4px);
+    opacity: 1;
+  }
+
+  60% {
+    transform: translate(9px, -6px);
+    opacity: 0.35;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lt-heading-arrow { animation: none; }
+  .lt-heading-arrow {
+    animation: none;
+  }
 }
 
 .lt-underline {
@@ -213,7 +230,7 @@
 }
 
 .lt-desc {
-  color: var(--lt-muted);
+  /* color: var(--lt-muted); */
   font-size: 1.02rem;
   line-height: 1.6;
   max-width: 300px;
@@ -261,8 +278,8 @@
 
 .lt-col-title {
   margin: 0 0 12px;
-  font-weight: 800;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 18px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--lt-text);
@@ -433,11 +450,11 @@
   margin: 0;
   color: var(--lt-text);
   font-weight: 600;
-  font-size: 0.98rem;
+  font-size: 15px;
   line-height: 1.5;
 }
 
-.lt-contact-value + .lt-contact-value {
+.lt-contact-value+.lt-contact-value {
   margin-top: 6px;
 }
 
@@ -456,7 +473,7 @@ a.lt-contact-phone {
   transition: color 0.2s ease;
 }
 
-a.lt-contact-phone + a.lt-contact-phone {
+a.lt-contact-phone+a.lt-contact-phone {
   margin-top: 2px;
 }
 
@@ -476,9 +493,11 @@ a.lt-contact-phone:focus-visible {
   white-space: nowrap;
   font-size: clamp(0.75rem, 0.95vw, 0.92rem);
 }
-.lt-phone-row + .lt-phone-row {
+
+.lt-phone-row+.lt-phone-row {
   margin-top: 4px;
 }
+
 .lt-phone-row a.lt-contact-phone {
   display: inline;
   color: inherit;
@@ -616,7 +635,7 @@ a.lt-contact-phone:focus-visible {
     display: none !important;
   }
 
-  .lt-feature + .lt-feature {
+  .lt-feature+.lt-feature {
     border-top: 1px solid var(--lt-border);
   }
 }
@@ -764,15 +783,17 @@ a.lt-contact-phone:focus-visible {
   background-color: #ffffff;
 }
 
-.lt-bottom-nav a[href="privacy-policy.html"] + span {
+.lt-bottom-nav a[href="privacy-policy.html"]+span {
   display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .lt-bottom-nav a[href="privacy-policy.html"],
   .lt-bottom-nav a[href="terms-conditions.html"] {
     transition: none;
   }
+
   .lt-bottom-nav a[href="privacy-policy.html"]:hover,
   .lt-bottom-nav a[href="terms-conditions.html"]:hover {
     transform: none;
@@ -789,11 +810,13 @@ a.lt-contact-phone:focus-visible {
     justify-content: center;
   }
 }
+
 /* --- Column 3: service quick links under the brand blurb --- */
 .lt-services {
   margin-top: 26px;
   max-width: 300px;
 }
+
 .lt-services-title {
   display: block;
   margin-bottom: 12px;
@@ -803,6 +826,7 @@ a.lt-contact-phone:focus-visible {
   text-transform: uppercase;
   color: var(--lt-text);
 }
+
 .lt-services-list {
   display: flex;
   flex-wrap: wrap;
@@ -811,6 +835,7 @@ a.lt-contact-phone:focus-visible {
   padding: 0;
   list-style: none;
 }
+
 .lt-services-list a {
   display: inline-block;
   padding: 6px 12px;
@@ -823,6 +848,7 @@ a.lt-contact-phone:focus-visible {
   text-decoration: none;
   transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
+
 .lt-services-list a:hover,
 .lt-services-list a:focus-visible {
   color: var(--lt-text);
@@ -849,14 +875,24 @@ a.lt-contact-phone:focus-visible {
     justify-content: center;
     gap: 10px 14px;
   }
-  .lt-bottom-nav > span { display: none; }
-  .lt-contact-value { overflow-wrap: break-word; }
+
+  .lt-bottom-nav>span {
+    display: none;
+  }
+
+  .lt-contact-value {
+    overflow-wrap: break-word;
+  }
 }
 
 /* very small phones: let a long email wrap rather than overflow */
 @media (max-width: 360px) {
+
   .lt-footer .lt-contact-email,
-  .lt-footer .lt-phone-row { white-space: normal; overflow-wrap: anywhere; }
+  .lt-footer .lt-phone-row {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Unified 4-column footer + trust items */
@@ -864,7 +900,7 @@ a.lt-contact-phone:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 18px;
+  /* margin-top: 18px; */
   flex-wrap: wrap;
 }
 
@@ -916,7 +952,39 @@ a.lt-contact-phone:focus-visible {
     min-height: auto;
     margin-bottom: 12px;
   }
+
   .lt-col-trust {
     margin-top: 12px;
   }
+}
+
+/* Footer typography override */
+.lt-footer .lt-col-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lt-footer .lt-about,
+.lt-footer .lt-info-lines,
+.lt-footer .lt-info-lines a,
+.lt-footer .lt-info-lines span,
+.lt-footer .lt-badge-title,
+.lt-footer .lt-badge-sub {
+  font-size: 15px !important;
+}
+
+
+/* Footer typography override */
+.lt-footer .lt-col-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.lt-footer .lt-about,
+.lt-footer .lt-info-lines,
+.lt-footer .lt-info-lines a,
+.lt-footer .lt-info-lines span,
+.lt-footer .lt-badge-title,
+.lt-footer .lt-badge-sub {
+  font-size: 15px !important;
 }

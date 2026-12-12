@@ -751,7 +751,7 @@ h2.gm-sec-title--on-light {
   letter-spacing: 0.02em;
   color: rgba(255, 255, 255, 0.72);
   /* short grey rule under the title */
-  background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)) left bottom / 100% 1.5px no-repeat;
+  /* background: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)) left bottom / 100% 1.5px no-repeat; */
   line-height: 0.15;
 
 }
@@ -770,7 +770,7 @@ h2.gm-sec-title--on-light {
   position: relative;
   z-index: 2;
   /* margin-top: 18px; */
-  padding-left: 70px;
+  padding-left: 100px;
   padding-right: 0;
 }
 
@@ -805,5 +805,25 @@ h2.gm-sec-title--on-light {
 @media (min-width: 992px) and (prefers-reduced-motion: reduce) {
   .about-person.choose-person::after {
     animation: none;
+  }
+}
+
+/* General Manager role styling & alignment under G. Anthoni Muthu */
+.about-person {
+  display: inline-block;
+}
+
+.about-person__role {
+  font-size: 26px !important;
+  font-weight: 600;
+  text-align: right;
+  width: 100%;
+  margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+  .about-person__role {
+    font-size: 20px !important;
+    text-align: center;
   }
 }
