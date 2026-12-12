@@ -49,7 +49,7 @@
     var order = [1, 0, 2, 3];
     order.forEach(function (idx, step) {
       var card = cards[idx];
-      if (!card) return;
+      if (!card || card.getAttribute('data-aos') === 'tm-floor') return;
       /* --enter, not y: the card's transform is built from custom
          properties (--ty, --rz, --ry and the pointer's --cm-mx/--cm-my),
          and an inline transform from GSAP would flatten the staggered

@@ -1022,14 +1022,9 @@ body,
   }
 
   .poster-price-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to left, rgba(16, 14, 20, 0.8) 0%, rgba(16, 14, 20, 0.6) 100%);
-    z-index: 1;
-    pointer-events: none;
-    mask-image: none;
-    -webkit-mask-image: none;
+    display: none;
+    content: none;
+    background: none;
   }
 
   .poster-price-card--web-1,
@@ -1087,7 +1082,7 @@ body,
     font-size: 1.35rem;
     padding-top: 4px;
     margin-bottom: 20px;
-    color: #ffffff;
+    color: #16161a;
   }
 
   .poster-card__meta-row {
@@ -1103,12 +1098,12 @@ body,
 
   .poster-card__meta-row .poster-card__price {
     font-size: 1.5rem;
-    color: #ffffff;
+    color: var(--theme-color1, #ea5a06);
   }
 
   .poster-card__meta-row .poster-card__tax {
     font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: #52525b;
   }
 
   /* Expand pill list to ~75% width on mobile and vertically center it */
@@ -2059,67 +2054,27 @@ body,
   }
 }
 
-/* Remove mobile dark gradient overlay on Website cards */
-@media (max-width: 767px) {
-
-  .poster-price-card--web-1::before,
-  .poster-price-card--web-2::before,
-  .poster-price-card--web-3::before,
-  .poster-price-card--web-4::before {
-    display: none !important;
-  }
-
-  .poster-price-card--web-1 .poster-card__title,
-  .poster-price-card--web-2 .poster-card__title,
-  .poster-price-card--web-3 .poster-card__title,
-  .poster-price-card--web-4 .poster-card__title {
-    color: #16161a !important;
-  }
-
-  .poster-price-card--web-1 .poster-card__price,
-  .poster-price-card--web-2 .poster-card__price,
-  .poster-price-card--web-3 .poster-card__price,
-  .poster-price-card--web-4 .poster-card__price {
-    color: var(--theme-color1, #ea5a06) !important;
-  }
-
-  .poster-price-card--web-1 .poster-card__tax,
-  .poster-price-card--web-2 .poster-card__tax,
-  .poster-price-card--web-3 .poster-card__tax,
-  .poster-price-card--web-4 .poster-card__tax {
-    color: #666 !important;
-  }
+/* Remove all overlays across all pricing cards & keep dark readable text on mobile */
+.poster-price-card::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
 }
 
-/* Remove mobile dark gradient overlay on Website cards */
 @media (max-width: 767px) {
-
-  .poster-price-card--web-1::before,
-  .poster-price-card--web-2::before,
-  .poster-price-card--web-3::before,
-  .poster-price-card--web-4::before {
-    display: none !important;
-  }
-
-  .poster-price-card--web-1 .poster-card__title,
-  .poster-price-card--web-2 .poster-card__title,
-  .poster-price-card--web-3 .poster-card__title,
-  .poster-price-card--web-4 .poster-card__title {
+  .poster-price-card .poster-card__title,
+  .poster-price-card .poster-pill-text,
+  .poster-price-card .poster-location-box {
     color: #16161a !important;
   }
 
-  .poster-price-card--web-1 .poster-card__price,
-  .poster-price-card--web-2 .poster-card__price,
-  .poster-price-card--web-3 .poster-card__price,
-  .poster-price-card--web-4 .poster-card__price {
+  .poster-price-card .poster-card__price {
     color: var(--theme-color1, #ea5a06) !important;
   }
 
-  .poster-price-card--web-1 .poster-card__tax,
-  .poster-price-card--web-2 .poster-card__tax,
-  .poster-price-card--web-3 .poster-card__tax,
-  .poster-price-card--web-4 .poster-card__tax {
-    color: #666 !important;
+  .poster-price-card .poster-card__tax,
+  .poster-price-card .poster-card__original {
+    color: #52525b !important;
   }
 }
 
@@ -2492,17 +2447,6 @@ body,
   }
 }
 
-/* Remove mobile dark gradient overlay on first 3 pricing cards (--gmb, --seo, --ads) */
-@media (max-width: 767px) {
-  .poster-price-card--gmb::before,
-  .poster-price-card--seo::before,
-  .poster-price-card--ads::before {
-    display: none !important;
-    content: none !important;
-    background: none !important;
-  }
-}
-
 /* Basic (--web-1) & Dynamic (--web-3) Website cards: anchor points from the bottom on mobile only (desktop stays top-aligned) */
 @media (max-width: 767px) {
   .poster-price-card--web-1 .poster-card__body,
@@ -2538,60 +2482,6 @@ body,
   .gmb-pricing-section,
   .pricing-section-alt {
     padding: 52px 0 !important;
-  }
-}
-
-/* Restore dark readable text colors on mobile for first 3 cards without dark overlay */
-@media (max-width: 767px) {
-  .poster-price-card--gmb .poster-card__title,
-  .poster-price-card--seo .poster-card__title,
-  .poster-price-card--ads .poster-card__title,
-  .poster-price-card--gmb .poster-pill-text,
-  .poster-price-card--seo .poster-pill-text,
-  .poster-price-card--ads .poster-pill-text,
-  .poster-price-card--gmb .poster-location-box,
-  .poster-price-card--seo .poster-location-box,
-  .poster-price-card--ads .poster-location-box {
-    color: #16161a !important;
-  }
-
-  .poster-price-card--gmb .poster-card__price,
-  .poster-price-card--seo .poster-card__price,
-  .poster-price-card--ads .poster-card__price {
-    color: #ea5a06 !important;
-  }
-
-  .poster-price-card--gmb .poster-card__tax,
-  .poster-price-card--seo .poster-card__tax,
-  .poster-price-card--ads .poster-card__tax,
-  .poster-price-card--gmb .poster-card__original,
-  .poster-price-card--seo .poster-card__original,
-  .poster-price-card--ads .poster-card__original {
-    color: #52525b !important;
-  }
-}
-
-/* Mobile App pricing card: remove mobile dark overlay & keep dark readable text */
-@media (max-width: 767px) {
-  .poster-price-card--mobile-app::before {
-    display: none !important;
-    content: none !important;
-    background: none !important;
-  }
-
-  .poster-price-card--mobile-app .poster-card__title,
-  .poster-price-card--mobile-app .poster-pill-text,
-  .poster-price-card--mobile-app .poster-location-box {
-    color: #16161a !important;
-  }
-
-  .poster-price-card--mobile-app .poster-card__price {
-    color: #ea5a06 !important;
-  }
-
-  .poster-price-card--mobile-app .poster-card__tax,
-  .poster-price-card--mobile-app .poster-card__original {
-    color: #52525b !important;
   }
 }
 

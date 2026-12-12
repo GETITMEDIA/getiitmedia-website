@@ -65,15 +65,15 @@
 
 .lt-grid {
   display: grid;
-  /* contact column is widest so each email address fits on one line */
-  grid-template-columns: 1fr 1.05fr 1fr 1.3fr;
+  /* Mail Us gets extra width so long email addresses never touch the next divider */
+  grid-template-columns: 0.95fr 1.25fr 0.95fr 1.15fr;
   gap: 0;
   position: relative;
   z-index: 2;
 }
 
 .lt-col {
-  padding: 0 32px;
+  padding: 0 22px;
   position: relative;
 }
 
@@ -405,10 +405,10 @@
 .lt-contact-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 11px;
   /* negative side margin keeps the hover panel but lines the icon up with the column title */
-  padding: 8px 12px;
-  margin: 0 -12px 8px;
+  padding: 8px 10px;
+  margin: 0 -10px 8px;
   border-radius: 14px;
   background: transparent;
   text-decoration: none;
@@ -504,10 +504,10 @@ a.lt-contact-phone:focus-visible {
   font-weight: inherit;
 }
 
-/* keep each email address on a single line */
+/* keep each email address on a single line with safe right clearance */
 .lt-footer .lt-contact-email {
   white-space: nowrap;
-  font-size: clamp(0.75rem, 0.95vw, 0.92rem);
+  font-size: 13.5px;
 }
 
 /* ---------------- Trust / feature bar ---------------- */
@@ -935,9 +935,9 @@ a.lt-contact-phone:focus-visible {
 .lt-col-trust .lt-feature {
   justify-content: flex-start;
   align-items: flex-start;
-  padding: 8px 12px;
-  margin: 0 -12px;
-  gap: 14px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  gap: 11px;
 }
 
 .lt-col-trust .lt-feature-icon {

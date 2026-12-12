@@ -29,6 +29,40 @@
 
 .team-page .lt-footer .lt-grid.row > [class*="col-"] {
   min-width: 0;
+  padding-left: 18px;
+  padding-right: 22px;
+}
+
+.team-page .lt-footer .lt-grid.row > .lt-col:first-child {
+  padding-left: 0;
+}
+
+.team-page .lt-footer .lt-grid.row > .lt-col:last-child {
+  padding-right: 0;
+}
+
+.team-page .lt-footer .lt-contact-item,
+.team-page .lt-footer .lt-col-trust .lt-feature {
+  gap: 10px;
+}
+
+.team-page .lt-footer .lt-contact-email {
+  font-size: 13.5px;
+}
+
+@media (max-width: 1399.98px) and (min-width: 992px) {
+  .team-page .lt-footer .lt-grid.row > [class*="col-"] {
+    padding-left: 14px;
+    padding-right: 16px;
+  }
+  .team-page .lt-footer .lt-contact-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .team-page .lt-footer .lt-contact-email {
+    font-size: 12.5px;
+  }
 }
 
 .team-page section > .container {
@@ -331,4 +365,66 @@
 
 .team-page .wk-desk {
   height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   02 WEBSITE DEVELOPERS — 3D Floor Tilt-Up AOS Animation (data-aos="tm-floor")
+   -------------------------------------------------------------------------- */
+.team-page .cm__stage.row > [class*="col-"] {
+  perspective: 1100px;
+}
+
+.team-page .cm.is-live .cm-card {
+  opacity: 1;
+  --enter: 0px;
+}
+
+.team-page .cm-card[data-aos="tm-floor"] {
+  transform-origin: center bottom;
+  opacity: 0.12;
+  filter: brightness(0.45);
+  transform: perspective(1100px) rotateX(74deg) translateY(28px) scale(0.92);
+  transition:
+    transform 1.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.75s ease,
+    filter 1.5s ease,
+    box-shadow 0.6s ease,
+    border-color 0.5s ease !important;
+}
+
+.team-page .cm-card--1[data-aos="tm-floor"] {
+  transition-delay: 0ms !important;
+}
+
+.team-page .cm-card--2[data-aos="tm-floor"] {
+  transition-delay: 350ms !important;
+}
+
+.team-page .cm-card--3[data-aos="tm-floor"] {
+  transition-delay: 700ms !important;
+}
+
+.team-page .cm-card[data-aos="tm-floor"].aos-animate {
+  opacity: 1;
+  filter: brightness(1);
+  transform:
+    translateY(calc(var(--ty) + var(--enter)))
+    translateZ(var(--push))
+    rotateY(calc(var(--ry) + var(--cm-mx, 0) * 4deg))
+    rotateX(calc(var(--cm-my, 0) * -2.5deg))
+    rotateZ(var(--rz))
+    scale(var(--sc));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team-page .cm-card[data-aos="tm-floor"] {
+    opacity: 1;
+    filter: none;
+    transform:
+      translateY(var(--ty))
+      rotateY(var(--ry))
+      rotateZ(var(--rz))
+      scale(var(--sc));
+    transition: none;
+  }
 }

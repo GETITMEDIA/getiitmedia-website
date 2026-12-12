@@ -49,10 +49,13 @@
 
   document.addEventListener('transitionend', function (e) {
     var el = e.target;
-    if (e.propertyName === 'opacity' && el.classList.contains('aos-animate') &&
-        /^tm-/.test(el.getAttribute('data-aos') || '')) {
+    var aos = el.getAttribute && (el.getAttribute('data-aos') || '');
+    if (!aos || !el.classList.contains('aos-animate')) return;
+    var doneProp = aos === 'tm-floor' ? 'transform' : 'opacity';
+    if (e.propertyName === doneProp && /^tm-/.test(aos)) {
       el.removeAttribute('data-aos');
       el.removeAttribute('data-aos-delay');
+      el.removeAttribute('data-aos-duration');
     }
   });
 })();
