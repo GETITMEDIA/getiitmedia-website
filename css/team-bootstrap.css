@@ -21,6 +21,14 @@
   padding-right: 0;
 }
 
+@media (max-width: 767.98px) {
+  .team-page .lt-footer .lt-outer,
+  .team-page .lt-footer .lt-bottom {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+}
+
 .team-page .lt-footer .lt-grid.row {
   display: flex;
   flex-wrap: wrap;

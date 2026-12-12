@@ -195,6 +195,7 @@
 }
 
 @media (max-width: 767px) {
+
   /* home hero: about 60% of the screen (min-height, so very short screens
      grow rather than clip the buttons) */
   .gm-hero {
@@ -372,7 +373,8 @@
 @media (max-width: 767px) {
 
   .lt-features,
-  .lt-feature {
+  .lt-feature,
+  .lt-col-trust {
     display: none !important;
   }
 }
@@ -391,16 +393,78 @@
 }
 
 @media (max-width: 767px) {
-  .lt-grid {
-    gap: 20px !important;
+  .lt-footer {
+    padding-top: 36px !important;
   }
 
-  .lt-contact-list {
+  .lt-footer .lt-outer {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .lt-footer .lt-grid {
+    gap: 22px !important;
+    row-gap: 22px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .lt-footer .lt-grid .lt-col {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .lt-footer .lt-underline {
+    margin-bottom: 14px !important;
+  }
+
+  .lt-footer .lt-grid .lt-contact-list {
+    min-height: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .lt-footer .lt-contact-item {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 4px !important;
+    padding: 4px 0 !important;
+  }
+
+  .lt-footer .lt-col-title {
+    font-size: 20px !important;
     margin-bottom: 10px !important;
   }
 
-  .lt-col-trust {
-    margin-top: 8px !important;
+  .lt-footer .lt-desc,
+  .lt-footer .lt-brand-desc,
+  .lt-footer .lt-contact-value,
+  .lt-footer .lt-contact-email,
+  .lt-footer .lt-phone-row,
+  .lt-footer .lt-contact-phone {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .lt-footer .lt-bottom {
+    margin-top: 16px !important;
+    padding: 18px 20px 26px !important;
+  }
+
+  .team-page .lt-footer .lt-outer,
+  .team-page .lt-footer .lt-bottom {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+
+  .lt-footer .lt-bottom-nav a {
+    font-size: 15px !important;
+  }
+
+  .lt-footer .lt-bottom-copy {
+    font-size: 14.5px !important;
   }
 }
 
@@ -473,18 +537,26 @@
 /* ---- all pages, laptop (1025-1440px): desktop nav labels ("ABOUT US",
    "PRICE DETAILS") were breaking onto two lines at 1280-1366px ---- */
 @media (min-width: 1025px) and (max-width: 1440px) {
-  .nav-link { white-space: nowrap; }
-  .nav-list { gap: 6px; }
+  .nav-link {
+    white-space: nowrap;
+  }
+
+  .nav-list {
+    gap: 6px;
+  }
 }
 
 /* ---- all pages: footer social icons sat directly on the "MAIL US" heading ---- */
 @media (max-width: 1024px) {
-  .lt-social-icons-row { margin-bottom: 28px; }
+  .lt-social-icons-row {
+    margin-bottom: 28px;
+  }
 }
 
 /* ---- searchengine / advertising / google-ads heroes: justified text leaves
    wide gaps between words on a narrow column; left-align on mobile only ---- */
 @media (max-width: 767px) {
+
   .super-hero-p,
   .as-hero__lead,
   .gah__desc,
@@ -496,12 +568,16 @@
 
 /* ---- video-editor.html ---- */
 @media (max-width: 991px) {
+
   /* rows stack in source order, so some put the video above the heading and
      some below; keep heading -> copy -> video on every row */
-  .services-wrapper .service-row > .service-text { order: -1; }
+  .services-wrapper .service-row>.service-text {
+    order: -1;
+  }
 }
 
 @media (max-width: 767px) {
+
   /* 05 Event Videos: the copy sits over the photo; the desktop side-to-side
      gradient is clear in the middle, which is exactly where mobile centres
      the text. Shade evenly so the copy stays legible. */
@@ -512,20 +588,32 @@
 
 /* ---- socialmedia.html ---- */
 @media (max-width: 767px) {
+
   /* floating Instagram / YouTube / LinkedIn / Facebook orbs hung past the
      right screen edge and were cut in half */
-  a.absolute[aria-label^="GetIt Media on"] { right: 0 !important; }
+  a.absolute[aria-label^="GetIt Media on"] {
+    right: 0 !important;
+  }
 
   /* telemetry tabs were squeezed into 3-4 line labels */
-  #telemetryTabs { flex-wrap: wrap; }
-  #telemetryTabs .tele-btn { flex: 1 1 auto; }
+  #telemetryTabs {
+    flex-wrap: wrap;
+  }
+
+  #telemetryTabs .tele-btn {
+    flex: 1 1 auto;
+  }
 
   /* "Live Stream" ticker: let the ROAS badge drop under the message */
-  div:has(> div > #liveTickerText) { flex-wrap: wrap; gap: 6px 12px; }
+  div:has(> div > #liveTickerText) {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
 }
 
 /* ---- graphic.html: "Our Trending Carousel" panorama ---- */
 @media (max-width: 600px) {
+
   /* the long strip was letterboxed to a thin line inside a tall empty box;
      fill the box height and let it be swiped sideways like the carousel it is */
   .gd-bento__card--strip {
@@ -534,7 +622,11 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
-  .gd-bento__card--strip::-webkit-scrollbar { display: none; }
+
+  .gd-bento__card--strip::-webkit-scrollbar {
+    display: none;
+  }
+
   .gd-bento__card--strip img {
     width: auto;
     max-width: none;
@@ -545,10 +637,14 @@
 
 /* ---- google-ads.html: Meta Ads graphic ---- */
 @media (max-width: 768px) {
+
   /* The graphic is a fixed 582px drawing scaled to fit, so the tagline's
      page-level offsets landed it on top of the "Meta Ads" title. Put it in
      the space above the title instead. */
-  .meta-section { padding-top: 64px; }
+  .meta-section {
+    padding-top: 64px;
+  }
+
   .meta-canvas .scroll-sale-text {
     position: absolute;
     left: 0;
@@ -565,30 +661,46 @@
 
 /* ---- website.html ---- */
 @media (max-width: 767px) {
+
   /* card header: the tag pill squeezed the title into "E-" / "Commerce";
      let the pill drop to its own line when there isn't room */
-  .wx-slat__top { flex-wrap: wrap; row-gap: 8px; }
+  .wx-slat__top {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
 
   /* "Desktop · Laptop · Tablet · Mobile" caption ran edge to edge */
-  .wx-motion__note { padding-left: 20px; padding-right: 20px; }
+  .wx-motion__note {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
 /* ==========================================================================
    abouts.html (the "About Us" page in the menu) - mobile
    ========================================================================== */
 @media (max-width: 767px) {
+
   /* ABOUT HERO HEADING - phone sizes. This is the ONLY place that sets them:
      first line  = "Making your Brand"
      second line = "Impossible to Ignore"  */
-  .about-hero .about-hero__title { font-size: clamp(25px, 7.6vw, 38px); }
-  .about-hero .about-hero__title > span { font-size: clamp(34px, 10.6vw, 58px); }
+  .about-hero .about-hero__title {
+    font-size: clamp(25px, 7.6vw, 38px);
+  }
+
+  .about-hero .about-hero__title>span {
+    font-size: clamp(34px, 10.6vw, 58px);
+  }
 
   /* "We are Growth Architects": the body copy was left-aligned under
      centred headings */
-  .au-say__block p { text-align: center; }
+  .au-say__block p {
+    text-align: center;
+  }
 }
 
 @media (max-width: 640px) {
+
   /* The backdrop icons (eye, star, < >, arrow, heart) are placed in the side
      margins on desktop; a phone has no margins, so they landed on the copy.
      Keep the two soft glows, drop the icons. */
@@ -603,37 +715,62 @@
 }
 
 @media (max-width: 575px) {
+
   /* CTA: the floating Instagram / Facebook badges drift down onto the heading
      as they bob; give them a taller band above the copy */
-  .cta13-section { padding-top: 112px; }
+  .cta13-section {
+    padding-top: 112px;
+  }
+
   .cta13-badge--ig,
-  .cta13-badge--fb { top: 14px; }
+  .cta13-badge--fb {
+    top: 14px;
+  }
 }
 
 /* abouts.html - "We are Growth Architects" on phones: the 52px accent line
    broke into three short lines and the copy ran to the screen edges */
 @media (max-width: 640px) {
-  .au-inner { padding-left: 24px; padding-right: 24px; }
-  .au-title span { font-size: clamp(18px, 5.2vw, 25px); }
+  .au-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .au-title span {
+    font-size: clamp(18px, 5.2vw, 25px);
+  }
+
   .au-title .au-title__accent {
     font-size: clamp(30px, 9.2vw, 52px);
     line-height: 1.1;
     margin-top: 6px;
   }
-  .au-title, .au-say__lead, .au-say__head { text-wrap: balance; }
-  .au-say__lead { font-size: 15px; line-height: 1.5; }
+
+  .au-title,
+  .au-say__lead,
+  .au-say__head {
+    text-wrap: balance;
+  }
+
+  .au-say__lead {
+    font-size: 15px;
+    line-height: 1.5;
+  }
 }
 
 /* index.html - "Why Choose Us": on phones the last card ("Transparent
    Pricing") sat only 40px above the end of the dark section, so it looked cut
    off against the white band below. Give the section a proper bottom margin. */
 @media (max-width: 767px) {
-  .why-choose-us-section { padding-bottom: 72px !important; }
+  .why-choose-us-section {
+    padding-bottom: 72px !important;
+  }
 }
 
 /* index.html - "Why Choose Us" diamond cards (<=991px): ensure no legacy
    rectangle, bottom divider, or oversized title leaks from responsive.css. */
 @media (max-width: 991.98px) {
+
   .why-choose-us-style .choose-single-box,
   .why-choose-us-style .choose-single-box:nth-child(2),
   .why-choose-us-style .column-right .choose-single-box,
@@ -643,9 +780,11 @@
     background: transparent !important;
     margin: 0 auto 24px !important;
   }
+
   .why-choose-us-style .column-right .choose-single-box:last-child {
     margin-bottom: 0 !important;
   }
+
   .why-choose-us-style .choose-single-box .choose-content .title {
     font-size: 18px !important;
   }
@@ -656,7 +795,9 @@
    (<=880px) there is no gutter, so the letters ran down over the photo ring,
    the name and the role line. It is decorative (aria-hidden): hide it there. */
 @media (max-width: 880px) {
-  .ho__bgname { display: none; }
+  .ho__bgname {
+    display: none;
+  }
 }
 
 /* portfolio.html - "Made to be watched twice" reel (<1024px).
@@ -672,6 +813,7 @@
     overflow: visible;
     scroll-snap-type: none;
   }
+
   .pf-reel:not(.is-pinned) .pf-reel__intro,
   .pf-reel:not(.is-pinned) .pf-reel__outro,
   .pf-reel:not(.is-pinned) .pf-reel__panel {
@@ -679,13 +821,35 @@
     width: 100%;
     max-width: 780px;
   }
-  .pf-reel:not(.is-pinned) .pf-reel__intro { padding-right: 0; margin-bottom: 10px; }
-  .pf-reel:not(.is-pinned) .pf-reel__hint { display: none; }
+
+  .pf-reel:not(.is-pinned) .pf-reel__intro {
+    padding-right: 0;
+    margin-bottom: 10px;
+  }
+
+  .pf-reel:not(.is-pinned) .pf-reel__hint {
+    display: none;
+  }
 }
+
 @media (max-width: 767px) {
-  .pf-reel:not(.is-pinned) .pf-reel__panel { aspect-ratio: 4 / 3; border-radius: 20px; }
-  .pf-reel:not(.is-pinned) .pf-reel__meta { left: 18px; right: 18px; bottom: 16px; }
-  .pf-reel:not(.is-pinned) .pf-reel__play { width: 64px; height: 64px; margin: -32px 0 0 -32px; font-size: 16px; }
+  .pf-reel:not(.is-pinned) .pf-reel__panel {
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+  }
+
+  .pf-reel:not(.is-pinned) .pf-reel__meta {
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
+  }
+
+  .pf-reel:not(.is-pinned) .pf-reel__play {
+    width: 64px;
+    height: 64px;
+    margin: -32px 0 0 -32px;
+    font-size: 16px;
+  }
 }
 
 /* team.html - department intros ("First Contact" and the others): on phones
@@ -693,7 +857,11 @@
    which opened wide gaps between words in a 340px column. Follow the
    heading's alignment instead. */
 @media (max-width: 640px) {
-  .sm__sub, .vd__sub, .cr__sub, .bz__sub {
+
+  .sm__sub,
+  .vd__sub,
+  .cr__sub,
+  .bz__sub {
     text-align: inherit;
     text-wrap: pretty;
   }
@@ -706,14 +874,45 @@
    Re-seat them: the two top cards side by side above the laptop, the Maps card
    fully inside the right edge; laptop and phone move down to make room. */
 @media (max-width: 479px) {
-  .gmbh__visual { padding-top: 96%; }
-  .gmbh-card { padding: 0.7em 0.85em; gap: 0.6em; border-radius: 12px; }
-  .gmbh-card--customers { left: 0; right: auto; top: 0; }
-  .gmbh-card--local { right: 0; left: auto; top: 0; }
-  .gmbh-card--maps { right: 0; left: auto; top: 40%; }
-  .gmbh-card__bars { display: none; }
-  .gmbh-laptop { top: 22%; }
-  .gmbh-phone { bottom: 2%; }
+  .gmbh__visual {
+    padding-top: 96%;
+  }
+
+  .gmbh-card {
+    padding: 0.7em 0.85em;
+    gap: 0.6em;
+    border-radius: 12px;
+  }
+
+  .gmbh-card--customers {
+    left: 0;
+    right: auto;
+    top: 0;
+  }
+
+  .gmbh-card--local {
+    right: 0;
+    left: auto;
+    top: 0;
+  }
+
+  .gmbh-card--maps {
+    right: 0;
+    left: auto;
+    top: 40%;
+  }
+
+  .gmbh-card__bars {
+    display: none;
+  }
+
+  .gmbh-laptop {
+    top: 22%;
+  }
+
+  .gmbh-phone {
+    bottom: 2%;
+  }
 }
 
 /* ==========================================================================
@@ -723,20 +922,31 @@
 /* Hero: "Powerful" is fixed inline at 97px, so on every phone the "ful" was
    clipped and the headline read "Power". Cap it to the heading column
    (its wrapper is an inline-size container); desktop still gets 97px. */
-h1 > span.title-gradient-glow:nth-child(2) { font-size: min(97px, 19cqi) !important; }
-h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !important; }
+h1>span.title-gradient-glow:nth-child(2) {
+  font-size: min(97px, 19cqi) !important;
+}
+
+h1>span.title-gradient-glow:nth-child(3) {
+  font-size: min(59px, 15cqi) !important;
+}
 
 @media (max-width: 480px) {
+
   /* floating Instagram / YouTube / LinkedIn / Facebook orbs crowded the phone
      mockup and sat on the "245% Engagement" card */
   a.absolute[aria-label^="GetIt Media on"] {
     width: 44px !important;
     height: 44px !important;
   }
-  a.absolute[aria-label^="GetIt Media on"] > div { font-size: 1.15rem; border-radius: 11px; }
+
+  a.absolute[aria-label^="GetIt Media on"]>div {
+    font-size: 1.15rem;
+    border-radius: 11px;
+  }
 
   /* "Others Agencies / Getit Growth Engine" toggle wrapped to three lines */
-  #btnOld, #btnEngine {
+  #btnOld,
+  #btnEngine {
     padding: 10px 10px;
     font-size: 10.5px;
     letter-spacing: 0.04em;
@@ -744,7 +954,10 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
   }
 
   /* comparison cards: 32px padding left a thin text column */
-  #cardOldWay, #cardGrowthEngine { padding: 24px 20px; }
+  #cardOldWay,
+  #cardGrowthEngine {
+    padding: 24px 20px;
+  }
 }
 
 /* website.html - section headings on phones. JS splits each heading into
@@ -765,7 +978,10 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
    `.pe-card:nth-child(n) { width: calc(50% - 15px) }` is more specific and
    kept them two-up, squeezing the text into 3-4 word lines. */
 @media (max-width: 640px) {
-  .pe-cards-wrapper { gap: 16px; }
+  .pe-cards-wrapper {
+    gap: 16px;
+  }
+
   .pe-card,
   .pe-card:nth-child(n) {
     width: 100%;
@@ -773,7 +989,12 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
     min-height: 0;
     padding: 28px 24px 26px;
   }
-  .pe-card-desc { max-width: 28ch; margin-left: auto; margin-right: auto; }
+
+  .pe-card-desc {
+    max-width: 28ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* googlemybusiness.html - "One Tool 5 Solutions". On desktop the five nodes
@@ -781,17 +1002,39 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
    ring. On phones they stack into a list, which then read 05-01-02-04-03.
    Put the list in number order; title and hint stay on top (order 0). */
 @media (max-width: 767px) {
-  .ot__stage .ot-node--2 { order: 1; } /* 01 Page Optimization */
-  .ot__stage .ot-node--3 { order: 2; } /* 02 Performance Improvements */
-  .ot__stage .ot-node--5 { order: 3; } /* 03 Lead Generation Website */
-  .ot__stage .ot-node--4 { order: 4; } /* 04 Keyword Structure */
-  .ot__stage .ot-node--1 { order: 5; } /* 05 Technical SEO */
+  .ot__stage .ot-node--2 {
+    order: 1;
+  }
+
+  /* 01 Page Optimization */
+  .ot__stage .ot-node--3 {
+    order: 2;
+  }
+
+  /* 02 Performance Improvements */
+  .ot__stage .ot-node--5 {
+    order: 3;
+  }
+
+  /* 03 Lead Generation Website */
+  .ot__stage .ot-node--4 {
+    order: 4;
+  }
+
+  /* 04 Keyword Structure */
+  .ot__stage .ot-node--1 {
+    order: 5;
+  }
+
+  /* 05 Technical SEO */
 }
 
 /* Footer logo: same size on every page as on the homepage. portfolio.html's
    `.pf-body img { max-width: 100% }` outranked `.lt-logo { max-width: 270px }`,
    so its footer logo was larger than everywhere else. */
-.lt-footer .lt-logo { max-width: 270px; }
+.lt-footer .lt-logo {
+  max-width: 270px;
+}
 
 /* "Take Your Brand To The Next Level" (about / abouts) - phones: the icon
    tiles were solid near-black boxes that looked pasted on, especially on the
@@ -804,21 +1047,33 @@ h1 > span.title-gradient-glow:nth-child(3) { font-size: min(59px, 15cqi) !import
     backdrop-filter: blur(8px);
     box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
-  .cta13-section .cta13-badge__glow { opacity: 0.3; }
+
+  .cta13-section .cta13-badge__glow {
+    opacity: 0.3;
+  }
 }
 
 /* portfolio.html on phones */
 @media (max-width: 767px) {
+
   /* hero headline on one line; the size follows the screen width */
   .pf-hero .pf-hero__title {
     font-size: calc((100vw - 48px) / 14.2);
     line-height: 1.2;
     white-space: nowrap;
   }
-  .pf-hero .pf-hero__title .pf-line { display: inline-block; vertical-align: top; }
+
+  .pf-hero .pf-hero__title .pf-line {
+    display: inline-block;
+    vertical-align: top;
+  }
 
   /* round "Start a project" button centred under the links */
-  .pf-cta__row .pf-magnet { align-self: center; margin-left: auto; margin-right: auto; }
+  .pf-cta__row .pf-magnet {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* Clear visual separation between sections on index.html */
@@ -862,7 +1117,7 @@ section[class*="testimonial"] {
   width: 100% !important;
 }
 
-.mobile-list > li {
+.mobile-list>li {
   display: block !important;
   width: 100% !important;
 }

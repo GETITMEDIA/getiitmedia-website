@@ -52,7 +52,7 @@
     var plan = [];
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
-      if (el.closest('[data-mts-skip]')) continue;   /* sized by CSS only */
+      if (el.closest('[data-mts-skip], .lt-footer')) continue;   /* sized by CSS only */
       if (el.dataset.mts || SKIP[el.tagName.toUpperCase()] || !hasOwnText(el)) continue;
       var size = parseFloat(getComputedStyle(el).fontSize);
       if (!size || size <= FLOOR) continue;
