@@ -92,8 +92,8 @@ License: copyright commercial
   --container-width: 1350px;
   --small-container-width: 1050px;
   --large-container-width: 1550px;
-  --container-pt: 120px;
-  --container-pb: 120px;
+  --container-pt: 60px;
+  --container-pb: 60px;
   --gradient-1: linear-gradient(to right, var(--theme-color2) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
@@ -12328,37 +12328,102 @@ Start sass Icon Single Box
 }
 
 .why-choose-us-section .choose-single-box {
-  border-bottom: 1px solid rgba(var(--theme-color-white-rgb), 0.15);
-  margin-right: 48px;
-  margin-bottom: 35px;
-  padding-bottom: 70px;
+  position: relative;
+  width: 340px;
+  max-width: 100%;
+  height: 340px;
+  margin: 0 auto 28px !important;
+  padding: 44px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.why-choose-us-section .choose-single-box::before {
+  content: "";
+  position: absolute;
+  inset: 50px;
+  border-radius: 38px;
+  border: 1.5px solid #fa5e32;
+  background: rgba(14, 16, 20, 0.86);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  -webkit-transform: rotate(45deg);
+  transform: rotate(45deg);
+  z-index: 0;
+  pointer-events: none;
+  -webkit-transition: transform 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
+  transition: transform 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
+}
+
+.why-choose-us-section .choose-single-box .choose-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 12px 0;
 }
 
 .why-choose-us-section .choose-single-box .choose-icon i {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--theme-color2);
-  height: 60px;
-  width: 60px;
+  height: 50px;
+  width: 50px;
   border-radius: 50%;
-  line-height: 60px;
+  line-height: 50px;
   text-align: center;
   color: var(--theme-color1);
-  font-size: 26px;
-  margin-bottom: 5px;
+  font-size: 22px;
+  margin: 0 !important;
   -webkit-transition: all 400ms linear;
   transition: all 400ms linear;
   cursor: pointer;
 }
 
-.why-choose-us-section .choose-single-box .choose-content .title {
-  margin: 0 0 14px;
-  /* font-size: 36px; */
-  font-weight: 700;
-  color: #ea5a06;
+.why-choose-us-section .choose-single-box .choose-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
+.why-choose-us-section .choose-single-box .choose-content .title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ea5a06;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.why-choose-us-section .choose-single-box .choose-content p {
+  margin: 0 auto;
+  max-width: 196px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.why-choose-us-section .choose-single-box:last-child,
 .why-choose-us-section .choose-single-box:nth-child(2) {
   border-bottom: 0;
+  margin-bottom: 0 !important;
+}
+
+.why-choose-us-section .choose-single-box:hover::before {
+  border-color: #ff7a4d;
+  box-shadow: 0 18px 40px rgba(250, 94, 50, 0.2);
+  -webkit-transform: rotate(45deg) scale(1.03);
+  transform: rotate(45deg) scale(1.03);
 }
 
 .why-choose-us-section .choose-single-box:hover .choose-icon i {
@@ -12367,7 +12432,7 @@ Start sass Icon Single Box
 }
 
 .why-choose-us-section .column-right {
-  padding-left: 52px;
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
 }
 
 .why-choose-us-section .column-right .choose-single-box {
@@ -20776,30 +20841,44 @@ label[for] {
   background-image: none !important;
 }
 
-/* Why Choose Us cards: orange border */
-.why-choose-us-section .choose-single-box {
-  border: 1.5px solid #fa5e32 !important;
-  border-radius: 16px !important;
-  padding: 24px !important;
-  height: 100%;
+/* Why Choose Us diamond cards responsive sizing */
+@media (max-width: 1199.98px) {
+  .why-choose-us-section .choose-single-box {
+    width: 296px;
+    height: 296px;
+    padding: 34px !important;
+  }
+  .why-choose-us-section .choose-single-box::before {
+    inset: 44px;
+    border-radius: 32px;
+  }
+  .why-choose-us-section .choose-single-box .choose-icon i {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 19px;
+  }
+  .why-choose-us-section .choose-single-box .choose-content .title {
+    font-size: 18px;
+    margin-bottom: 6px;
+  }
+  .why-choose-us-section .choose-single-box .choose-content p {
+    font-size: 12.5px;
+    max-width: 170px;
+  }
 }
 
-/* Team page: remove yellow dotted pattern in SHIVANI (#hr-profile) section */
-#hr-profile::before,
-#hr-profile::after,
-#hr-profile .ho__dots,
-#hr-profile .ho__stage::before,
-#hr-profile .ho__stage::after {
-  display: none !important;
-  background-image: none !important;
-}
-
-/* Why Choose Us cards: orange border */
-.why-choose-us-section .choose-single-box {
-  border: 1.5px solid #fa5e32 !important;
-  border-radius: 16px !important;
-  padding: 24px !important;
-  height: 100%;
+@media (max-width: 575.98px) {
+  .why-choose-us-section .choose-single-box {
+    width: 284px;
+    height: 284px;
+    margin: 0 auto 24px !important;
+    padding: 30px !important;
+  }
+  .why-choose-us-section .choose-single-box::before {
+    inset: 42px;
+    border-radius: 30px;
+  }
 }
 
 /* Guaranteed left-to-right slide for G. Anthoni Muthu & General Manager */
@@ -20849,4 +20928,93 @@ label[for] {
     height: 42px !important;
     max-height: 42px !important;
   }
+}
+
+/* About banner: subtle 56px grid overlay matching Clients .network-section */
+.about-banner-network::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Mobile App page: HRMS screenshots framed inside images/mobile-screen.png */
+.hrms-phone-stage {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+.hrms-phone-screen {
+  position: absolute;
+  top: 2.3%;
+  left: 4.5%;
+  right: 5.8%;
+  bottom: 3.1%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #ffffff;
+  z-index: 1;
+}
+
+.hrms-phone-screen .hrms-slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: none;
+}
+
+.hrms-phone-screen .hrms-slide.is-active {
+  display: block;
+}
+
+.hrms-phone-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 18px 36px rgba(15, 15, 20, 0.16));
+}
+
+.hrms-phone-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 94, 50, 0.28);
+  background: #ffffff;
+  color: #16161a;
+  box-shadow: 0 8px 20px rgba(15, 15, 20, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hrms-phone-nav:hover {
+  background: #fa5e32;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.hrms-phone-nav--prev { left: -20px; }
+.hrms-phone-nav--next { right: -20px; }
+
+@media (max-width: 575.98px) {
+  .hrms-phone-stage { max-width: 280px; }
+  .hrms-phone-nav--prev { left: -12px; }
+  .hrms-phone-nav--next { right: -12px; }
 }

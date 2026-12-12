@@ -153,6 +153,7 @@
   <link href="../css/team-creative.css?v=20260921" rel="stylesheet">
   <link href="../css/sir-intro.css?v=20261008" rel="stylesheet">
   <link href="../css/team-ads.css" rel="stylesheet">
+  <link href="../css/team-bootstrap.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;800&family=Inter:wght@300;400;600;700;800&display=swap"
@@ -174,9 +175,10 @@
   <div class="page-wrapper">
 
     <header class="navbar" id="navbar">
+      <div class="container">
       <div class="navbar__inner">
         <a href="../index.html" class="logo" aria-label="GetIt Media - Home">
-          <video src="../video/nav-logo-anim.mp4?v=5" class="logo__img" autoplay muted loop playsinline
+          <video src="../video/nav-logo-anim-with-spark.mp4?v=1" class="logo__img" autoplay muted loop playsinline
             aria-label="GetIt Media Solutions Private Limited"></video>
           <span class="logo__fallback" aria-hidden="true">
             <span class="logo__mark">G</span>
@@ -252,11 +254,12 @@
             aria-controls="mobileMenu"><span></span><span></span><span></span></button>
         </div>
       </div>
+      </div>
     </header>
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
       <div class="mobile-menu__header">
-        <a href="../index.html" class="logo logo--mobile"><video src="../video/nav-logo-anim.mp4?v=5" class="logo__img"
+        <a href="../index.html" class="logo logo--mobile"><video src="../video/nav-logo-anim-with-spark.mp4?v=1" class="logo__img"
             autoplay muted loop playsinline aria-label="GetIt Media Solutions Private Limited"></video><span
             class="logo__fallback" aria-hidden="true"><span class="logo__mark">G</span><span class="logo__text">Get<span
                 class="logo__accent">It</span><span class="logo__media">
@@ -319,65 +322,68 @@
            cutout, so it needs no blend mode and leaves no panel edge. The
            avatar cluster uses the real portraits in images/team/. -->
       <section class="hz" id="team-hero" aria-labelledby="hzTitle">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <div class="hz__copy">
+                <p class="hz__label">Our Team</p>
 
-        <div class="hz__copy">
-          <p class="hz__label">Our Team</p>
+                <h1 class="hz__title" id="hzTitle">
+                  <span class="hz__line hz__line--one"><span>Different People</span></span>
+                  <span class="hz__line hz__line--one"><span>Brighter <em class="hz__mark">Possibilities</em></span></span>
+                </h1>
 
-          <h1 class="hz__title" id="hzTitle">
-            <span class="hz__line hz__line--one"><span>Different People</span></span>
-            <span class="hz__line hz__line--one"><span>Brighter <em class="hz__mark">Possibilities</em></span></span>
-          </h1>
+                <p class="hz__text">
+                  A passionate team of creators, thinkers and doers, working together
+                  to turn ideas into impact.
+                </p>
 
-          <p class="hz__text">
-            A passionate team of creators, thinkers and doers, working together
-            to turn ideas into impact.
-          </p>
+                <div class="hz__actions">
+                  <a class="hz__cta" href="#dept-sales">
+                    Meet Our Team
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
 
-          <div class="hz__actions">
-            <a class="hz__cta" href="#dept-sales">
-              Meet Our Team
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+            <div class="col-lg-6">
+              <div class="hz__art">
+                <span class="hz__ring" aria-hidden="true"></span>
+                <span class="hz__disc" aria-hidden="true"></span>
+
+                <img class="hz__shot" src="../images/about_team/3.webp" alt="A GetIt Media specialist at work">
+
+                <div class="hz-card hz-card--b">
+                  <b>100%</b><span>Work Kept<br>In-House</span>
+                </div>
+
+                <p class="hz-note hz-note--a" aria-hidden="true">
+                  Same Team<br>Bigger Dreams
+                  <svg viewBox="0 0 60 56">
+                    <path d="M6 10 Q 38 10, 44 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    </path>
+                    <path d="M37 35 L 44 43 L 51 35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </p>
+
+                <p class="hz-note hz-note--b" aria-hidden="true">
+                  Ideas, People<br>&amp; Progress
+                  <svg viewBox="0 0 60 56">
+                    <path d="M6 10 Q 38 10, 44 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    </path>
+                    <path d="M37 35 L 44 43 L 51 35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round"></path>
+                  </svg>
+                </p>
+
+                <p class="hz__sticky" aria-hidden="true">
+                  Great People<br>Build Great Things</p>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="hz__art">
-          <span class="hz__ring" aria-hidden="true"></span>
-          <span class="hz__disc" aria-hidden="true"></span>
-
-          <img class="hz__shot" src="../images/about_team/3.webp" alt="A GetIt Media specialist at work">
-
-          <div class="hz-card hz-card--b">
-            <b>100%</b><span>Work Kept<br>In-House</span>
-          </div>
-
-          <p class="hz-note hz-note--a" aria-hidden="true"
-            style="border: 1.5px solid #fa5e32; border-radius: 12px; padding: 16px 24px; background: rgba(255, 255, 255, 0.75); white-space: nowrap;">
-            Same Team<br>Bigger Dreams
-            <svg viewBox="0 0 60 56" style="overflow: visible;">
-              <path d="M6 10 Q 38 10, 44 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              </path>
-              <path d="M37 35 L 44 43 L 51 35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </p>
-
-          <p class="hz-note hz-note--b" aria-hidden="true"
-            style="border: 1.5px solid #fa5e32; border-radius: 12px; padding: 16px 24px; background: rgba(255, 255, 255, 0.75); white-space: nowrap;">
-            Ideas, People<br>&amp; Progress
-            <svg viewBox="0 0 60 56" style="overflow: visible;">
-              <path d="M6 10 Q 38 10, 44 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              </path>
-              <path d="M37 35 L 44 43 L 51 35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </p>
-
-          <p class="hz__sticky" aria-hidden="true"
-            style="border: 1.5px solid #fa5e32; border-radius: 12px; padding: 16px 24px; background: rgba(255, 255, 255, 0.75); white-space: nowrap; width: max-content; height: auto !important; min-height: 0 !important;">
-            Great People<br>Build Great Things</p>
-        </div>
-
       </section>
 
 
@@ -388,25 +394,32 @@
            This static copy is the fallback for hosts without PHP. -->
       <!-- Founder Intro — G. Anthoni Muthu -->
       <section class="jbs" id="founder" aria-labelledby="jbs-title" data-sa-skip>
-        <div class="jbs__stage">
-          <h2 class="jbs__title" id="jbs-title">G. Anthoni Muthu</h2>
-          <p class="jbs__subtitle">
-            <span>General Manager</span>
-          </p>
+        <div class="container">
+          <div class="jbs__stage row align-items-center g-4">
+            <div class="col-lg-5 text-center">
+              <figure class="jbs__person mb-0">
+                <img src="../images/sir/an .png" alt="G. Anthoni Muthu" width="1240" height="1269" loading="lazy"
+                  decoding="async" class="img-fluid">
+              </figure>
+            </div>
+            <div class="col-lg-7">
+              <div class="jbs__content text-center text-lg-start">
+                <h2 class="jbs__title" id="jbs-title">G. Anthoni Muthu</h2>
+                <p class="jbs__subtitle">
+                  <span>General Manager</span>
+                </p>
 
-          <figure class="jbs__person">
-            <img src="../images/sir/an .png" alt="G. Anthoni Muthu" width="1240" height="1269" loading="lazy"
-              decoding="async">
-          </figure>
-
-          <ul class="jbs__card" aria-label="Highlights">
-            <li class="jbs__stat"><span class="jbs__stat-value">21+</span><span class="jbs__stat-label">Years in
-                Business</span></li>
-            <li class="jbs__stat"><span class="jbs__stat-value">2800+</span><span class="jbs__stat-label">Businesses
-                Served</span></li>
-            <li class="jbs__stat"><span class="jbs__stat-value">19</span><span
-                class="jbs__stat-label">Specialists</span></li>
-          </ul>
+                <ul class="jbs__card row g-3 text-center" aria-label="Highlights">
+                  <li class="col-4 jbs__stat"><span class="jbs__stat-value">21+</span><span class="jbs__stat-label">Years in
+                      Business</span></li>
+                  <li class="col-4 jbs__stat"><span class="jbs__stat-value">2800+</span><span class="jbs__stat-label">Businesses
+                      Served</span></li>
+                  <li class="col-4 jbs__stat"><span class="jbs__stat-value">19</span><span
+                      class="jbs__stat-label">Specialists</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -420,10 +433,11 @@
            as a working default. Point src at the real clip and swap the
            poster for a frame from it. -->
       <section class="ho" id="hr-profile" aria-labelledby="hoName">
-        <span class="ho__bgname" aria-hidden="true">SHIVANI</span>
-        <div class="tm-wrap ho__inner">
-
-          <div class="ho__stage">
+        <div class="container position-relative">
+          <span class="ho__bgname" aria-hidden="true">SHIVANI</span>
+          <div class="row align-items-center g-5 ho__inner">
+            <div class="col-lg-5">
+              <div class="ho__stage">
             <svg class="ho__ring" viewBox="0 0 100 100" aria-hidden="true">
               <circle class="ho__track" cx="50" cy="50" r="49"></circle>
               <circle class="ho__sweep" cx="50" cy="50" r="49"></circle>
@@ -463,8 +477,10 @@
               <span class="ho-node__tip">Payroll &amp; Compliance</span>
             </button>
           </div>
+          </div>
 
-          <div class="ho__body">
+            <div class="col-lg-7">
+              <div class="ho__body">
             <p class="ho__eyebrow"><b>06</b> The People Desk</p>
             <h2 class="ho__name" id="hoName">Shivani</h2>
             <p class="ho__role">Human Resources &middot; People &amp; Culture</p>
@@ -501,7 +517,9 @@
               <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
+          </div>
 
+        </div>
         </div>
       </section>
 
@@ -521,46 +539,52 @@
 
       <!-- ===== 01 - SALES / BUSINESS : Telesales Executive Showcase ===== -->
       <section class="dp bz" id="dept-sales">
-        <div class="dp__wrap">
-          <header class="bz__head" data-rv>
-            <span class="dp__no">01</span>
-            <p class="dp__kicker">Telesales<br>&amp; Business Inquiry</p>
-            <h3 class="bz__title">First <em style="font-style: normal;">Contact</em></h3>
-            <p class="bz__sub">Every project starts with a conversation. Meet our dedicated telesales executives ready
-              to scope your project and connect you with the right solutions.</p>
+        <div class="container">
+          <header class="bz__head row justify-content-center text-center" data-rv>
+            <div class="col-lg-8">
+              <span class="dp__no">01</span>
+              <p class="dp__kicker">Telesales<br>&amp; Business Inquiry</p>
+              <h3 class="bz__title">First <em style="font-style: normal;">Contact</em></h3>
+              <p class="bz__sub">Every project starts with a conversation. Meet our dedicated telesales executives ready
+                to scope your project and connect you with the right solutions.</p>
+            </div>
           </header>
 
-          <div class="ts-grid" data-rv>
+          <div class="row g-4 justify-content-center ts-grid" data-rv>
 
             <!-- Card 1: Priya -->
-            <article class="ts-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0">
-              <div class="ts-card__image-wrap">
-                <img src="../images/team/priya_03.png" alt="Priya, Telesales Executive" loading="lazy">
-                <div class="ts-card__overlay"></div>
-              </div>
+            <div class="col-lg-4 col-md-6">
+              <article class="ts-card ts-card--priya" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0">
+                <div class="ts-card__image-wrap">
+                  <img src="../images/team/priya_03.png" alt="Priya, Telesales Executive" loading="lazy">
+                  <div class="ts-card__overlay"></div>
+                </div>
 
 
-              <div class="ts-card__info">
-                <h4 class="ts-card__name">Priya A</h4>
-                <p class="ts-card__role">Telesales Executive</p>
+                <div class="ts-card__info">
+                  <h4 class="ts-card__name">Priya A</h4>
+                  <p class="ts-card__role">Telesales Executive</p>
 
-              </div>
-            </article>
+                </div>
+              </article>
+            </div>
 
             <!-- Card 2: Suvtha -->
-            <article class="ts-card" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="0">
-              <div class="ts-card__image-wrap">
-                <img src="../images/team/team_01/suvtha.jpeg" alt="Suvtha, Telesales Executive" loading="lazy"
-                  onerror="this.src='../images/team/suvtha.jpg'">
-                <div class="ts-card__overlay"></div>
-              </div>
+            <div class="col-lg-4 col-md-6">
+              <article class="ts-card ts-card--suvtha" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="0">
+                <div class="ts-card__image-wrap">
+                  <img src="../images/team/team_01/suvtha.jpeg" alt="Suvtha, Telesales Executive" loading="lazy"
+                    onerror="this.src='../images/team/suvtha.jpg'">
+                  <div class="ts-card__overlay"></div>
+                </div>
 
-              <div class="ts-card__info">
-                <h4 class="ts-card__name">Suvtha M</h4>
-                <p class="ts-card__role">Telesales Executive</p>
+                <div class="ts-card__info">
+                  <h4 class="ts-card__name">Suvtha M</h4>
+                  <p class="ts-card__role">Telesales Executive</p>
 
-              </div>
-            </article>
+                </div>
+              </article>
+            </div>
 
           </div>
         </div>
@@ -582,235 +606,227 @@
         <!-- <span class="cm__script" aria-hidden="true">More<br>Than<br>A Team</span>
         <p class="cm__slogan">We create.<br>We strategize.<br>We grow.</p> -->
 
-        <div class="cm__wrap">
-          <header class="cm__head" data-aos="fade-up">
-            <span class="cm__eyebrow">Website Development</span>
-            <h2 class="cm__title" id="cmTitle">
-              <span class="cm__mask"><span><span class="dp__no">02</span></span></span>
-              <em class="cm__mask"><span>Website Developers</span></em>
-            </h2>
-            <p class="cm__lead">The people who design, build and maintain every site we ship.</p>
-          </header>
-
-          <div class="cm__stage" data-aos="fade-up">
-            <article class="cm-card cm-card--1">
-              <div class="cm-card__shot">
-                <img src="../images/team/daniel-raju.jpg" alt="Daniel Raju D, Web Developer" loading="lazy"
-                  onerror="this.remove();">
-                <span class="cm-card__ini" aria-hidden="true">DR</span>
-              </div>
-              <span class="cm-card__no">01</span>
-              <!-- <span class="cm-card__note" aria-hidden="true">Code<br>Test<br>Ship</span> -->
-              <div class="cm-card__body">
-                <h3 class="cm-card__name">Daniel Raju D</h3>
-                <p class="cm-card__role">Web Developer</p>
-                <!-- <p class="cm-card__line">Turning ideas into measurable growth.</p>
-                <div class="cm-card__soc">
-                  <a href="#" aria-label="Kishor K on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Kishor K on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Kishor K on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
-                </div> -->
-              </div>
-            </article>
-
-            <article class="cm-card cm-card--2">
-              <div class="cm-card__shot">
-                <img src="../images/team/mugu.jpeg" alt="Mugundhan K, Senior Web Developer" loading="lazy"
-                  onerror="this.remove();">
-                <span class="cm-card__ini" aria-hidden="true">MK</span>
-              </div>
-              <span class="cm-card__no">02</span>
-              <!-- <span class="cm-card__note" aria-hidden="true">Design<br>Build<br>Ship</span> -->
-              <div class="cm-card__body">
-                <h3 class="cm-card__name">Mugundhan K</h3>
-                <p class="cm-card__role">Senior Web Developer</p>
-                <!-- <p class="cm-card__line">Crafting visuals that tell powerful stories.</p>
-                <div class="cm-card__soc">
-                  <a href="#" aria-label="Mugundhan K on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Mugundhan K on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Mugundhan K on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
-                </div> -->
-              </div>
-              <a class="cm-card__go" href="" aria-label="Explore the design desk"><i class="fa-solid fa-arrow-right"
-                  aria-hidden="true"></i></a>
-            </article>
-
-            <article class="cm-card cm-card--3">
-              <div class="cm-card__shot">
-                <img src="../images/team/sivaa.PNG" alt="siva, Web Developer" loading="lazy" onerror="this.remove();">
-                <span class="cm-card__ini" aria-hidden="true">MM</span>
-              </div>
-              <span class="cm-card__no">03</span>
-              <!-- <span class="cm-card__note" aria-hidden="true">Build<br>Optimise<br>Grow</span> -->
-              <div class="cm-card__body">
-                <h3 class="cm-card__name">Sivakumar S</h3>
-                <p class="cm-card__role"> Mobile App Developer</p>
-                <!-- <p class="cm-card__line">Data today. Rigger tomorrow.</p>
-                <div class="cm-card__soc">
-                  <a href="#" aria-label="Menaga M on LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Menaga M on Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-                  <a href="#" aria-label="Menaga M on X"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
-                </div> -->
-              </div>
-            </article>
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <header class="cm__head" data-aos="fade-up">
+                <span class="cm__eyebrow">Website Development</span>
+                <h2 class="cm__title" id="cmTitle">
+                  <span class="cm__mask"><span><span class="dp__no">02</span></span></span>
+                  <em class="cm__mask"><span>Website Developers</span></em>
+                </h2>
+                <p class="cm__lead">The people who design, build and maintain every site we ship.</p>
+              </header>
+            </div>
           </div>
 
+          <div class="row g-4 justify-content-center cm__stage" data-aos="fade-up">
+            <div class="col-lg-4 col-md-6">
+              <article class="cm-card cm-card--1">
+                <div class="cm-card__shot">
+                  <img src="../images/team/daniel-raju.jpg" alt="Daniel Raju D, Web Developer" loading="lazy"
+                    onerror="this.remove();">
+                  <span class="cm-card__ini" aria-hidden="true">DR</span>
+                </div>
+                <span class="cm-card__no">01</span>
+                <div class="cm-card__body">
+                  <h3 class="cm-card__name">Daniel Raju D</h3>
+                  <p class="cm-card__role">Web Developer</p>
+                </div>
+              </article>
+            </div>
 
+            <div class="col-lg-4 col-md-6">
+              <article class="cm-card cm-card--2">
+                <div class="cm-card__shot">
+                  <img src="../images/team/mugu.jpeg" alt="Mugundhan K, Senior Web Developer" loading="lazy"
+                    onerror="this.remove();">
+                  <span class="cm-card__ini" aria-hidden="true">MK</span>
+                </div>
+                <span class="cm-card__no">02</span>
+                <div class="cm-card__body">
+                  <h3 class="cm-card__name">Mugundhan K</h3>
+                  <p class="cm-card__role">Senior Web Developer</p>
+                </div>
+                <a class="cm-card__go" href="" aria-label="Explore the design desk"><i class="fa-solid fa-arrow-right"
+                    aria-hidden="true"></i></a>
+              </article>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+              <article class="cm-card cm-card--3">
+                <div class="cm-card__shot">
+                  <img src="../images/team/sivaa.PNG" alt="siva, Web Developer" loading="lazy" onerror="this.remove();">
+                  <span class="cm-card__ini" aria-hidden="true">MM</span>
+                </div>
+                <span class="cm-card__no">03</span>
+                <div class="cm-card__body">
+                  <h3 class="cm-card__name">Sivakumar S</h3>
+                  <p class="cm-card__role">Mobile App Developer</p>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
 
       </section>
 
       <!-- ===== 03 - DIGITAL / SOCIAL : post feed ===== -->
       <section class="dp sm" id="dept-social">
-        <div class="dp__wrap">
-          <header class="sm__head" data-rv
-            style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; width: 100%; gap: 16px;">
-            <div style="display: flex; align-items: baseline; gap: 14px;">
+        <div class="container">
+          <header class="sm__head row align-items-baseline justify-content-between g-3" data-rv>
+            <div class="col-auto dept-head__lead">
               <span class="dp__no">03</span>
-              <p class="dp__kicker" style="margin: 0 !important;">Social Media Marketing</p>
+              <p class="dp__kicker">Social Media Marketing</p>
             </div>
-            <h3 class="sm__title"
-              style="font-size: 18px !important; font-weight: 500 !important; opacity: 0.75; margin: 0 !important;">
-              Always <em style="font-style: normal;">On</em></h3>
+            <div class="col-auto">
+              <h3 class="sm__title">Always <em>On</em></h3>
+            </div>
           </header>
 
           <!-- the desk rendered as a story rail: four vertical frames, tap bars,
                handle at the top, name and role on the scrim at the bottom -->
-          <div class="sm__rail">
-            <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0" data-rv>
-              <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
-              <span class="sm-story__top">
-                <span class="sm-story__av"><img src="../images/team/team_01/vicky-black.png" alt="" loading="lazy"
-                    onerror="this.remove();"><span class="sm-ini">VD</span></span>
-                <span class="sm-story__handle">@vigneshwari.d</span>
-                <span class="sm-story__live">live</span>
-              </span>
-              <span class="sm-story__media"><img src="../images/team/team_01/vicky-black.png"
-                  alt="Vigneshwari D, Senior Social Media Marketing" loading="lazy" onerror="this.remove();"><span
-                  class="sm-ini sm-ini--big">VD</span></span>
-              <div class="sm-story__foot">
-                <h4 class="sm-story__name">Vigneshwari D</h4>
-                <p class="sm-story__role">Senior Social Media Executive</p>
-              </div>
-            </article>
+          <div class="row g-4 sm__rail">
+            <div class="col-lg-3 col-sm-6">
+              <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0" data-rv>
+                <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
+                <span class="sm-story__top">
+                  <span class="sm-story__av"><img src="../images/team/team_01/vicky-black.png" alt="" loading="lazy"
+                      onerror="this.remove();"><span class="sm-ini">VD</span></span>
+                  <span class="sm-story__handle">@vigneshwari.d</span>
+                  <span class="sm-story__live">live</span>
+                </span>
+                <span class="sm-story__media"><img src="../images/team/team_01/vicky-black.png"
+                    alt="Vigneshwari D, Senior Social Media Marketing" loading="lazy" onerror="this.remove();"><span
+                    class="sm-ini sm-ini--big">VD</span></span>
+                <div class="sm-story__foot">
+                  <h4 class="sm-story__name">Vigneshwari D</h4>
+                  <p class="sm-story__role">Senior Social Media Executive</p>
+                </div>
+              </article>
+            </div>
 
-            <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400" data-rv>
-              <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
-              <span class="sm-story__top">
-                <span class="sm-story__av"><img src="../images/team/team_01/siva.png" alt="" loading="lazy"
-                    onerror="this.remove();"><span class="sm-ini">SS</span></span>
-                <span class="sm-story__handle">@sivakumar.s</span>
-              </span>
-              <span class="sm-story__media"><img src="../images/team/team_01/siva.png"
-                  alt="Sivakumar S, Senior Social Media Marketing" loading="lazy" onerror="this.remove();"><span
-                  class="sm-ini sm-ini--big">SS</span></span>
-              <div class="sm-story__foot">
-                <h4 class="sm-story__name">Sivakumar S</h4>
-                <p class="sm-story__role">Senior Social Media Executive</p>
-              </div>
-            </article>
+            <div class="col-lg-3 col-sm-6">
+              <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400" data-rv>
+                <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
+                <span class="sm-story__top">
+                  <span class="sm-story__av"><img src="../images/team/team_01/siva.png" alt="" loading="lazy"
+                      onerror="this.remove();"><span class="sm-ini">SS</span></span>
+                  <span class="sm-story__handle">@sivakumar.s</span>
+                </span>
+                <span class="sm-story__media"><img src="../images/team/team_01/siva.png"
+                    alt="Sivakumar S, Senior Social Media Marketing" loading="lazy" onerror="this.remove();"><span
+                    class="sm-ini sm-ini--big">SS</span></span>
+                <div class="sm-story__foot">
+                  <h4 class="sm-story__name">Sivakumar S</h4>
+                  <p class="sm-story__role">Senior Social Media Executive</p>
+                </div>
+              </article>
+            </div>
 
-            <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800" data-rv>
-              <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
-              <span class="sm-story__top">
-                <span class="sm-story__av"><img src="../images/team/team_01/deva-dharshini.png" alt="" loading="lazy"
-                    onerror="this.remove();"><span class="sm-ini">DS</span></span>
-                <span class="sm-story__handle">@devadarshini.s</span>
-              </span>
-              <span class="sm-story__media"><img src="../images/team/team_01/deva-dharshini.png"
-                  alt="Devadarshini S, Social Media Marketing" loading="lazy" onerror="this.remove();"><span
-                  class="sm-ini sm-ini--big">DS</span></span>
-              <div class="sm-story__foot">
-                <h4 class="sm-story__name">Devadarshini S</h4>
-                <p class="sm-story__role">Senior Social Media Executive</p>
-              </div>
-            </article>
+            <div class="col-lg-3 col-sm-6">
+              <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800" data-rv>
+                <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
+                <span class="sm-story__top">
+                  <span class="sm-story__av"><img src="../images/team/team_01/deva-dharshini.png" alt="" loading="lazy"
+                      onerror="this.remove();"><span class="sm-ini">DS</span></span>
+                  <span class="sm-story__handle">@devadarshini.s</span>
+                </span>
+                <span class="sm-story__media"><img src="../images/team/team_01/deva-dharshini.png"
+                    alt="Devadarshini S, Social Media Marketing" loading="lazy" onerror="this.remove();"><span
+                    class="sm-ini sm-ini--big">DS</span></span>
+                <div class="sm-story__foot">
+                  <h4 class="sm-story__name">Devadarshini S</h4>
+                  <p class="sm-story__role">Senior Social Media Executive</p>
+                </div>
+              </article>
+            </div>
 
-            <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1200" data-rv>
-              <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
-              <span class="sm-story__top">
-                <span class="sm-story__av"><img src="../images/team/team_01/lijun.png" alt="" loading="lazy"
-                    onerror="this.remove();"><span class="sm-ini">LM</span></span>
-                <span class="sm-story__handle">@lijun.m</span>
-              </span>
-              <span class="sm-story__media"><img src="../images/team/team_01/lijun.png"
-                  alt="LIJUN M, Social Media Executive" loading="lazy" onerror="this.remove();"><span
-                  class="sm-ini sm-ini--big">LM</span></span>
-              <div class="sm-story__foot">
-                <h4 class="sm-story__name">Lijun M</h4>
-                <p class="sm-story__role">Social Media Executive</p>
-              </div>
-            </article>
+            <div class="col-lg-3 col-sm-6">
+              <article class="sm-story" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1200" data-rv>
+                <span class="sm-story__bars" aria-hidden="true"><i class="is-done"></i><i class="is-on"></i><i></i></span>
+                <span class="sm-story__top">
+                  <span class="sm-story__av"><img src="../images/team/team_01/lijun.png" alt="" loading="lazy"
+                      onerror="this.remove();"><span class="sm-ini">LM</span></span>
+                  <span class="sm-story__handle">@lijun.m</span>
+                </span>
+                <span class="sm-story__media"><img src="../images/team/team_01/lijun.png"
+                    alt="LIJUN M, Social Media Executive" loading="lazy" onerror="this.remove();"><span
+                    class="sm-ini sm-ini--big">LM</span></span>
+                <div class="sm-story__foot">
+                  <h4 class="sm-story__name">Lijun M</h4>
+                  <p class="sm-story__role">Social Media Executive</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ===== 04 - VIDEO EDITOR : cutting room ===== -->
       <section class="dp vd" id="dept-video">
-        <div class="dp__wrap">
-          <header class="vd__head" data-rv>
-            <div
-              style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; width: 100%; gap: 16px;">
-              <div style="display: flex; align-items: baseline; gap: 16px;">
-                <span class="dp__no">04</span>
-                <p class="dp__kicker" style="margin: 0 !important;">Video Editor</p>
-              </div>
-              <h3 class="vd__title"
-                style="font-size: 18px !important; font-weight: 500 !important; opacity: 0.75; margin: 0 !important;">
-                The Unique Work</h3>
+        <div class="container">
+          <header class="vd__head row align-items-baseline justify-content-between g-3" data-rv>
+            <div class="col-auto dept-head__lead">
+              <span class="dp__no">04</span>
+              <p class="dp__kicker">Video Editor</p>
+            </div>
+            <div class="col-auto">
+              <h3 class="vd__title">The Unique Work</h3>
             </div>
           </header>
 
-          <div class="vd__grid">
-            <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0" data-rv>
-              <div class="vd-card__img">
-                <img src="../images/team/team_01/satheesh.png" alt="Satheesh Kumar G, Video Editor" loading="lazy"
-                  onerror="this.remove();"><span class="vd-ini">SG</span>
-                <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-              </div>
-              <h4 class="vd-card__name">Satheesh Kumar G</h4>
-              <p class="vd-card__role"> Video Editor</p>
-            </article>
+          <div class="row g-4 justify-content-center vd__grid">
+            <div class="col-lg-4 col-md-6">
+              <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0" data-rv>
+                <div class="vd-card__img">
+                  <img src="../images/team/team_01/satheesh.png" alt="Satheesh Kumar G, Video Editor" loading="lazy"
+                    onerror="this.remove();"><span class="vd-ini">SG</span>
+                  <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                </div>
+                <h4 class="vd-card__name">Satheesh Kumar G</h4>
+                <p class="vd-card__role">Video Editor</p>
+              </article>
+            </div>
 
+            <div class="col-lg-4 col-md-6">
+              <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400" data-rv>
+                <div class="vd-card__img">
+                  <img src="../images/team/team_01/praveen.png" alt="Praveen Kumar N, Video Editor" loading="lazy"
+                    onerror="this.remove();"><span class="vd-ini">PK</span>
+                  <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                </div>
+                <h4 class="vd-card__name">Praveen Kumar N</h4>
+                <p class="vd-card__role">Video Editor</p>
+              </article>
+            </div>
 
-            <!-- TODO: replace the name, role, alt text and initials below,
-                 and drop images/team/editor-04.jpg into the folder -->
-            <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400" data-rv>
-              <div class="vd-card__img">
-                <img src="../images/team/team_01/praveen.png" alt="Praveen Kumar N, Video Editor" loading="lazy"
-                  onerror="this.remove();"><span class="vd-ini">PK</span>
-                <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-              </div>
-              <h4 class="vd-card__name">Praveen Kumar N </h4>
-              <p class="vd-card__role">Video Editor</p>
-            </article>
-
-            <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800" data-rv>
-              <div class="vd-card__img">
-                <img src="../images/team/team_01/krishna.png" alt="K.P.Santhana Krishna, Video Editor" loading="lazy"
-                  onerror="this.remove();"><span class="vd-ini">SK</span>
-                <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-              </div>
-              <h4 class="vd-card__name">K.P.Santhana Krishna</h4>
-              <p class="vd-card__role">Video Editor</p>
-            </article>
+            <div class="col-lg-4 col-md-6">
+              <article class="vd-card" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800" data-rv>
+                <div class="vd-card__img">
+                  <img src="../images/team/team_01/krishna.png" alt="K.P.Santhana Krishna, Video Editor" loading="lazy"
+                    onerror="this.remove();"><span class="vd-ini">SK</span>
+                  <span class="vd-card__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+                </div>
+                <h4 class="vd-card__name">K.P.Santhana Krishna</h4>
+                <p class="vd-card__role">Video Editor</p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== 01 - CREATIVE / DESIGN : editorial ===== -->
+      <!-- ===== 05 - CREATIVE / DESIGN : editorial ===== -->
       <section class="dp cr" id="dept-design">
-        <div class="dp__wrap">
-          <header class="cr__head" data-rv
-            style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px;">
-            <div style="display: flex; align-items: baseline; gap: 14px;">
+        <div class="container">
+          <header class="cr__head row align-items-baseline justify-content-between g-3" data-rv>
+            <div class="col-auto dept-head__lead">
               <span class="dp__no">05</span>
-              <p class="dp__kicker" style="margin: 0 !important;">Designer</p>
+              <p class="dp__kicker">Designer</p>
             </div>
-            <h3 class="cr__title"
-              style="font-size: 18px !important; font-weight: 500 !important; opacity: 0.75; margin: 0 !important;">Make
-              <em style="font-style: normal;">It</em> Look Right
-            </h3>
+            <div class="col-auto">
+              <h3 class="cr__title">Make <em>It</em> Look Right</h3>
+            </div>
           </header>
 
           <!-- the desk as artwork going to press: crop marks at the trim,
@@ -832,61 +848,70 @@
               <b class="cr__coords">X 0 &nbsp; Y 0</b>
             </span>
 
-            <div class="cr__plates">
-              <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0">
-                <span class="cr-plate__no">Plate 02</span>
-                <div class="cr-plate__img"><img src="../images/team/maha-01.png" alt="Mahalakshmi N, Graphic Designer"
-                    loading="lazy" onerror="this.remove();"><span class="cr-ini">MN</span></div>
-                <figcaption class="cr-plate__slug">
-                  <h4 class="cr-plate__name">Mahalakshmi N</h4>
-                  <span class="cr-plate__role">Graphic Designer</span>
-                </figcaption>
-              </figure>
+            <div class="row g-4 justify-content-center cr__plates">
+              <div class="col-xl col-lg-4 col-md-6">
+                <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="0">
+                  <span class="cr-plate__no">Plate 02</span>
+                  <div class="cr-plate__img"><img src="../images/team/maha-01.png" alt="Mahalakshmi N, Graphic Designer"
+                      loading="lazy" onerror="this.remove();"><span class="cr-ini">MN</span></div>
+                  <figcaption class="cr-plate__slug">
+                    <h4 class="cr-plate__name">Mahalakshmi N</h4>
+                    <span class="cr-plate__role">Graphic Designer</span>
+                  </figcaption>
+                </figure>
+              </div>
 
-              <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400">
-                <span class="cr-plate__no">Plate 02</span>
-                <div class="cr-plate__img"><img src="../images/team/premi.png"
-                    alt="Prema Latha Mary S, Graphic Designer" loading="lazy" onerror="this.remove();"><span
-                    class="cr-ini">PL</span></div>
-                <figcaption class="cr-plate__slug">
-                  <h4 class="cr-plate__name">Prema Latha Mary A</h4>
-                  <span class="cr-plate__role">Graphic Designer</span>
-                </figcaption>
-              </figure>
-              <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800">
-                <span class="cr-plate__no">Plate 02</span>
-                <div class="cr-plate__img"><img src="../images/team/team_01/jayabarath.png"
-                    alt="Jaya Bharath A, Graphic Designer" loading="lazy" onerror="this.remove();"><span
-                    class="cr-ini">JB</span></div>
-                <figcaption class="cr-plate__slug">
-                  <h4 class="cr-plate__name">Jaya Bharath J</h4>
-                  <span class="cr-plate__role">Graphic Designer</span>
-                </figcaption>
-              </figure>
+              <div class="col-xl col-lg-4 col-md-6">
+                <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="400">
+                  <span class="cr-plate__no">Plate 02</span>
+                  <div class="cr-plate__img"><img src="../images/team/premi.png"
+                      alt="Prema Latha Mary S, Graphic Designer" loading="lazy" onerror="this.remove();"><span
+                      class="cr-ini">PL</span></div>
+                  <figcaption class="cr-plate__slug">
+                    <h4 class="cr-plate__name">Prema Latha Mary A</h4>
+                    <span class="cr-plate__role">Graphic Designer</span>
+                  </figcaption>
+                </figure>
+              </div>
 
-              <!-- TODO: replace the name, role, alt text and initials below,
-                   and drop images/team/designer-04.jpg into the folder -->
-              <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1200">
-                <span class="cr-plate__no">Plate 04</span>
-                <div class="cr-plate__img"><img src="../images/team/team_01/jayakumar.png"
-                    alt="Jayakumar J, Graphic Designer" loading="lazy" onerror="this.remove();"><span
-                    class="cr-ini">JJ</span></div>
-                <figcaption class="cr-plate__slug">
-                  <h4 class="cr-plate__name">Jayakumar S</h4>
-                  <span class="cr-plate__role">Graphic Designer</span>
-                </figcaption>
-              </figure>
+              <div class="col-xl col-lg-4 col-md-6">
+                <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="800">
+                  <span class="cr-plate__no">Plate 02</span>
+                  <div class="cr-plate__img"><img src="../images/team/team_01/jayabarath.png"
+                      alt="Jaya Bharath A, Graphic Designer" loading="lazy" onerror="this.remove();"><span
+                      class="cr-ini">JB</span></div>
+                  <figcaption class="cr-plate__slug">
+                    <h4 class="cr-plate__name">Jaya Bharath J</h4>
+                    <span class="cr-plate__role">Graphic Designer</span>
+                  </figcaption>
+                </figure>
+              </div>
 
-              <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1600">
-                <span class="cr-plate__no">Plate 05</span>
-                <div class="cr-plate__img"><img src="../images/team/team_01/seng.jpeg"
-                    alt="S.Sengadir, Graphic Designer" loading="lazy" onerror="this.remove();"><span
-                    class="cr-ini">SS</span></div>
-                <figcaption class="cr-plate__slug">
-                  <h4 class="cr-plate__name">S.Sengadir</h4>
-                  <span class="cr-plate__role">Graphic Designer</span>
-                </figcaption>
-              </figure>
+              <div class="col-xl col-lg-4 col-md-6">
+                <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1200">
+                  <span class="cr-plate__no">Plate 04</span>
+                  <div class="cr-plate__img"><img src="../images/team/team_01/jayakumar.png"
+                      alt="Jayakumar J, Graphic Designer" loading="lazy" onerror="this.remove();"><span
+                      class="cr-ini">JJ</span></div>
+                  <figcaption class="cr-plate__slug">
+                    <h4 class="cr-plate__name">Jayakumar S</h4>
+                    <span class="cr-plate__role">Graphic Designer</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="col-xl col-lg-4 col-md-6">
+                <figure class="cr-plate" data-aos="fade-right" data-aos-duration="1200" data-aos-delay="1600">
+                  <span class="cr-plate__no">Plate 05</span>
+                  <div class="cr-plate__img"><img src="../images/team/team_01/seng.jpeg"
+                      alt="S.Sengadir, Graphic Designer" loading="lazy" onerror="this.remove();"><span
+                      class="cr-ini">SS</span></div>
+                  <figcaption class="cr-plate__slug">
+                    <h4 class="cr-plate__name">S.Sengadir</h4>
+                    <span class="cr-plate__role">Graphic Designer</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
 
             <div class="cr__bar">
@@ -977,22 +1002,24 @@
            ones already published elsewhere on this page. Add real openings
            to the desk cards when you have them. -->
       <section class="wk" id="careers" aria-labelledby="wkTitle">
-        <div class="tm-wrap wk__inner">
+        <div class="container wk__inner">
 
-          <header class="wk__head">
-            <div>
+          <header class="wk__head row align-items-end g-4">
+            <div class="col-lg-6">
               <p class="wk__eyebrow"><b>06</b> Careers</p>
               <h2 class="wk__title" id="wkTitle">Those Who Make<br><em>The Work Done.</em></h2>
             </div>
-            <p class="wk__lead">
-              Nineteen specialists, six in-house departments, one floor in Pondicherry.
-              Nothing we ship is outsourced &mdash; so whichever desk you join, you own
-              the work from brief to delivery.
-            </p>
+            <div class="col-lg-6">
+              <p class="wk__lead">
+                Nineteen specialists, six in-house departments, one floor in Pondicherry.
+                Nothing we ship is outsourced &mdash; so whichever desk you join, you own
+                the work from brief to delivery.
+              </p>
+            </div>
           </header>
 
-          <ul class="wk__desks">
-            <li>
+          <ul class="wk__desks row g-3 list-unstyled">
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Telesales">
                 <span class="wk-desk__no">01</span>
                 <h3 class="wk-desk__name">Telesales</h3>
@@ -1000,7 +1027,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="GMB">
                 <span class="wk-desk__no">02</span>
                 <h3 class="wk-desk__name">GMB</h3>
@@ -1009,7 +1036,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Website">
                 <span class="wk-desk__no">03</span>
                 <h3 class="wk-desk__name">Website</h3>
@@ -1018,7 +1045,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Graphic Design">
                 <span class="wk-desk__no">04</span>
                 <h3 class="wk-desk__name">Graphic Design</h3>
@@ -1026,7 +1053,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Video Editing">
                 <span class="wk-desk__no">05</span>
                 <h3 class="wk-desk__name">Video Editing</h3>
@@ -1034,7 +1061,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Social Media Handling">
                 <span class="wk-desk__no">06</span>
                 <h3 class="wk-desk__name">Social Media Handling</h3>
@@ -1042,7 +1069,7 @@
                 <span class="wk-desk__go">Apply Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
               </a>
             </li>
-            <li>
+            <li class="col-xl-3 col-lg-4 col-sm-6">
               <a class="wk-desk" href="#careerApplyModal" data-career-role="Advertisement">
                 <span class="wk-desk__no">07</span>
                 <h3 class="wk-desk__name">Advertisement</h3>
@@ -1052,16 +1079,20 @@
             </li>
           </ul>
 
-          <div class="wk__bar">
-            <p class="wk__barText">
-              <b>No opening listed for your desk?</b>
-              <span>Send your portfolio anyway. We read everything that arrives, and we
-                hire when the right person turns up rather than when a slot opens.</span>
-            </p>
-            <a class="wk__apply" href="#careerApplyModal" data-career-role="General / Open Role">
-              Send Your Portfolio
-              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-            </a>
+          <div class="wk__bar row align-items-center justify-content-between g-3 mx-0">
+            <div class="col-lg-8">
+              <p class="wk__barText">
+                <b>No opening listed for your desk?</b>
+                <span>Send your portfolio anyway. We read everything that arrives, and we
+                  hire when the right person turns up rather than when a slot opens.</span>
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <a class="wk__apply" href="#careerApplyModal" data-career-role="General / Open Role">
+                Send Your Portfolio
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
 
         </div>
@@ -1093,10 +1124,11 @@
     <footer class="lt-footer" id="contact">
       <div class="lt-dotgrid" aria-hidden="true"></div>
 
-      <div class="lt-outer">
-        <div class="lt-grid">
-          <!-- Column 1: Logo, About & Social Icons -->
-          <div class="lt-col">
+      <div class="container">
+        <div class="lt-outer">
+          <div class="row g-4 lt-grid">
+            <!-- Column 1: Logo, About & Social Icons -->
+            <div class="col-lg-3 col-md-6 lt-col">
             <a href="../index.html"><img loading="lazy" decoding="async" class="lt-logo"
                 src="../images/logo/getit_logo_dark_trimmed.png" alt="GetIt Media Solutions Private Limited"></a>
             <p class="lt-desc">We&rsquo;re here to listen and help you grow your organic
@@ -1123,7 +1155,7 @@
           </div>
 
           <!-- Column 2: Mail Us -->
-          <div class="lt-col">
+          <div class="col-lg-3 col-md-6 lt-col">
             <h3 class="lt-col-title">Mail Us</h3>
             <div class="lt-underline"></div>
             <div class="lt-contact-list">
@@ -1149,7 +1181,7 @@
           </div>
 
           <!-- Column 3: Reach Us -->
-          <div class="lt-col">
+          <div class="col-lg-3 col-md-6 lt-col">
             <h3 class="lt-col-title">Reach Us</h3>
             <div class="lt-underline"></div>
             <div class="lt-contact-list">
@@ -1171,7 +1203,7 @@
           </div>
 
           <!-- Column 4: Call Us -->
-          <div class="lt-col">
+          <div class="col-lg-3 col-md-6 lt-col">
             <h3 class="lt-col-title">Call Us</h3>
             <div class="lt-underline"></div>
             <div class="lt-contact-list">
@@ -1182,25 +1214,26 @@
                     class="lt-contact-phone" href="tel:+919843926261">+91 98439 26261</a></span>
               </div>
 
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom footer bar -->
-      <div class="lt-bottom">
-        <div class="lt-bottom-brand">
-          <span class="lt-bottom-mark"><img loading="lazy" decoding="async" src="../images/favicon.png"
-              alt="Getit Media"></span>
-          <p class="lt-bottom-copy">&copy; 2026 <strong>Getit Media Solutions</strong>.<br>All Rights Reserved.</p>
+        <!-- Bottom footer bar -->
+        <div class="lt-bottom">
+          <div class="lt-bottom-brand">
+            <span class="lt-bottom-mark"><img loading="lazy" decoding="async" src="../images/favicon.png"
+                alt="Getit Media"></span>
+            <p class="lt-bottom-copy">&copy; 2026 <strong>Getit Media Solutions</strong>.<br>All Rights Reserved.</p>
+          </div>
+          <nav class="lt-bottom-nav" aria-label="Footer">
+            <a href="abouts.html">About Us</a><span>|</span>
+            <a href="portfolio.html">Our Portfolio</a><span>|</span>
+            <a href="team.html#careers">Careers</a><span>|</span>
+            <a href="privacy-policy.html">Privacy Policy</a><span>|</span>
+            <a href="terms-conditions.html">Terms &amp; Conditions</a>
+          </nav>
         </div>
-        <nav class="lt-bottom-nav" aria-label="Footer">
-          <a href="abouts.html">About Us</a><span>|</span>
-          <a href="portfolio.html">Our Portfolio</a><span>|</span>
-          <a href="team.html#careers">Careers</a><span>|</span>
-          <a href="privacy-policy.html">Privacy Policy</a><span>|</span>
-          <a href="terms-conditions.html">Terms &amp; Conditions</a>
-        </nav>
       </div>
     </footer>
 

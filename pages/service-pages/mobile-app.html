@@ -172,7 +172,7 @@
     <header class="navbar" id="navbar">
       <div class="navbar__inner">
         <a href="../../index.html" class="logo" aria-label="GetIt Media - Home">
-          <video src="../../video/nav-logo-anim.mp4?v=5" class="logo__img" autoplay muted loop playsinline aria-label="GetIt Media Solutions Private Limited"></video>
+          <video src="../../video/nav-logo-anim-with-spark.mp4?v=1" class="logo__img" autoplay muted loop playsinline aria-label="GetIt Media Solutions Private Limited"></video>
           <span class="logo__fallback" aria-hidden="true">
             <span class="logo__mark">G</span>
             <span class="logo__text">Get<span class="logo__accent">It</span><span class="logo__media">
@@ -248,7 +248,7 @@
     <div class="mobile-overlay" id="mobileOverlay"></div>
     <aside class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
       <div class="mobile-menu__header">
-        <a href="../../index.html" class="logo logo--mobile"><video src="../../video/nav-logo-anim.mp4?v=5" class="logo__img" autoplay muted loop playsinline aria-label="GetIt Media Solutions Private Limited"></video><span class="logo__fallback" aria-hidden="true"><span class="logo__mark">G</span><span
+        <a href="../../index.html" class="logo logo--mobile"><video src="../../video/nav-logo-anim-with-spark.mp4?v=1" class="logo__img" autoplay muted loop playsinline aria-label="GetIt Media Solutions Private Limited"></video><span class="logo__fallback" aria-hidden="true"><span class="logo__mark">G</span><span
               class="logo__text">Get<span class="logo__accent">It</span><span class="logo__media">
                 Media</span></span></span></a>
         <button type="button" class="mobile-close" id="mobileClose" aria-label="Close menu">&#10005;</button>
@@ -335,19 +335,20 @@
             </div>
           </div>
 
-          <!-- Right: col-lg-6 Centered Image Slider -->
+          <!-- Right: col-lg-6 Centered Phone Mockup Slider -->
           <div class="col-lg-6 d-flex justify-content-center" data-aos="fade-left">
-            <div style="position: relative; width: 100%; max-width: 380px; margin: 0 auto; background: #ffffff; border: 1px solid rgba(250, 94, 50, 0.22); border-radius: 20px; padding: 14px; box-shadow: 0 12px 36px rgba(15, 15, 20, 0.06); overflow: hidden;">
-              <div id="hrmsSlider" style="position: relative; border-radius: 14px; overflow: hidden; background: #f4f4f5;">
-                <img class="hrms-slide" data-title="CRM & Lead Management App" src="../../images/mobile-app/1.jpeg" alt="CRM & Lead Management App" style="width: 100%; height: auto; display: block;">
-                <img class="hrms-slide" data-title="E-Commerce & Delivery App" src="../../images/mobile-app/2.jpeg" alt="E-Commerce & Delivery App" style="width: 100%; height: auto; display: none;">
-                <img class="hrms-slide" data-title="HRMS & Payroll App" src="../../images/mobile-app/3.jpeg" alt="HRMS & Payroll App" style="width: 100%; height: auto; display: none;">
-                <img class="hrms-slide" data-title="Booking & Appointment App" src="../../images/mobile-app/4.jpeg" alt="Booking & Appointment App" style="width: 100%; height: auto; display: none;">
-                <img class="hrms-slide" data-title="Billing, POS & Inventory App" src="../../images/mobile-app/5.jpeg" alt="Billing, POS & Inventory App" style="width: 100%; height: auto; display: none;">
-                <img class="hrms-slide" data-title="Custom Android & iOS Apps" src="../../images/mobile-app/6.jpeg" alt="Custom Android & iOS Apps" style="width: 100%; height: auto; display: none;">
+            <div class="hrms-phone-stage">
+              <div id="hrmsSlider" class="hrms-phone-screen">
+                <img class="hrms-slide is-active" data-title="CRM &amp; Lead Management App" src="../../images/mobile-app/1.jpeg" alt="CRM &amp; Lead Management App">
+                <img class="hrms-slide" data-title="E-Commerce &amp; Delivery App" src="../../images/mobile-app/2.jpeg" alt="E-Commerce &amp; Delivery App">
+                <img class="hrms-slide" data-title="HRMS &amp; Payroll App" src="../../images/mobile-app/3.jpeg" alt="HRMS &amp; Payroll App">
+                <img class="hrms-slide" data-title="Booking &amp; Appointment App" src="../../images/mobile-app/4.jpeg" alt="Booking &amp; Appointment App">
+                <img class="hrms-slide" data-title="Billing, POS &amp; Inventory App" src="../../images/mobile-app/5.jpeg" alt="Billing, POS &amp; Inventory App">
+                <img class="hrms-slide" data-title="Custom Android &amp; iOS Apps" src="../../images/mobile-app/6.jpeg" alt="Custom Android &amp; iOS Apps">
               </div>
-              <button type="button" id="hrmsPrev" aria-label="Previous" style="position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(22, 22, 26, 0.72); color: #fff; cursor: pointer;"><i class="fa-solid fa-chevron-left"></i></button>
-              <button type="button" id="hrmsNext" aria-label="Next" style="position: absolute; right: 22px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(22, 22, 26, 0.72); color: #fff; cursor: pointer;"><i class="fa-solid fa-chevron-right"></i></button>
+              <img class="hrms-phone-frame" src="../../images/mobile-screen.png" alt="Mobile app preview frame">
+              <button type="button" id="hrmsPrev" class="hrms-phone-nav hrms-phone-nav--prev" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" id="hrmsNext" class="hrms-phone-nav hrms-phone-nav--next" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
           </div>
         </div>
@@ -378,9 +379,9 @@
           if (!slides.length) return;
           var idx = 0;
           function show(n) {
-            slides[idx].style.display = 'none';
+            slides[idx].classList.remove('is-active');
             idx = (n + slides.length) % slides.length;
-            slides[idx].style.display = 'block';
+            slides[idx].classList.add('is-active');
           }
           document.getElementById('hrmsPrev').addEventListener('click', function () { show(idx - 1); });
           document.getElementById('hrmsNext').addEventListener('click', function () { show(idx + 1); });

@@ -1154,6 +1154,8 @@ html.pf-lock { overflow: hidden; }
     radial-gradient(700px 420px at 100% 0%, rgba(255, 150, 70, 0.55), transparent 60%),
     linear-gradient(135deg, #e85800 0%, #b94500 100%);
 }
+#pfGallery { scroll-margin-top: 90px; }
+
 /* rings centred behind the round button, bottom right */
 .pf-cta__inner::before,
 .pf-cta__inner::after {
@@ -1163,6 +1165,7 @@ html.pf-lock { overflow: hidden; }
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.22);
   transform: translate(50%, 50%);
+  pointer-events: none;
 }
 .pf-cta__inner::before {
   width: 440px;

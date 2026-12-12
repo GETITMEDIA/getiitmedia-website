@@ -1,0 +1,334 @@
+/* ==========================================================================
+   TEAM PAGE — BOOTSTRAP GRID & CONTAINER LAYOUT
+   Wraps every section on team.html inside Bootstrap .container / .row / .col-*
+   while preserving each section's visual design and interactive scripts.
+   ========================================================================== */
+
+/* Keep shared navbar & footer aligned to Bootstrap .container on team.html */
+.team-page .navbar .navbar__inner {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.team-page .lt-footer {
+  padding-top: 44px;
+}
+
+.team-page .lt-footer .lt-outer,
+.team-page .lt-footer .lt-bottom {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.team-page .lt-footer .lt-grid.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.team-page .lt-footer .lt-grid.row > [class*="col-"] {
+  min-width: 0;
+}
+
+.team-page section > .container {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.team-page .hz,
+.team-page .jbs,
+.team-page .ho,
+.team-page .bz,
+.team-page .cm,
+.team-page .sm,
+.team-page .vd,
+.team-page .cr,
+.team-page .wk {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.team-page .jbs__stage {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   HERO (.hz) inside Bootstrap .container / .row / .col-lg-6
+   -------------------------------------------------------------------------- */
+.team-page .hz {
+  display: block;
+  min-height: 0;
+}
+
+.team-page .hz__copy {
+  flex: none;
+  width: 100%;
+  padding-left: 0;
+  container-type: inline-size;
+}
+
+.team-page .hz__art {
+  --ua: clamp(0.32px, calc(100cqw / 1010), 0.62px);
+  container-type: inline-size;
+  flex: none;
+  width: 100%;
+  max-width: 630px;
+  height: calc(740 * var(--ua));
+  margin: 0 auto 0 0;
+}
+
+.team-page .hz-note--a,
+.team-page .hz-note--b,
+.team-page .hz__sticky {
+  border: 1.5px solid #fa5e32;
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+}
+
+.team-page .hz-note svg {
+  overflow: visible;
+}
+
+.team-page .hz__sticky {
+  width: max-content;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+/* Keep hero artwork left-aligned inside second col on desktop */
+.team-page .hz__disc { left: 44%; margin-left: calc(-290 * var(--ua)); }
+.team-page .hz__ring { left: 44%; margin-left: calc(-326 * var(--ua)); }
+.team-page .hz__shot { left: 44%; margin-left: calc(-310 * var(--ua)); }
+.team-page .hz-note--a { left: 0; top: 10%; }
+.team-page .hz-note--b { left: auto; right: 6%; top: 8%; }
+.team-page .hz__sticky { left: auto; right: 4%; top: 28%; }
+.team-page .hz-card--b { left: auto; right: 4%; top: auto; bottom: 8%; }
+
+@media (max-width: 991.98px) {
+  .team-page .hz__art {
+    --ua: clamp(0.32px, calc(100cqw / 760), 0.58px);
+    height: calc(540 * var(--ua));
+    margin: 12px auto 0;
+  }
+  .team-page .hz__disc {
+    left: 50%;
+    top: calc(36 * var(--ua));
+    width: calc(440 * var(--ua));
+    height: calc(440 * var(--ua));
+    margin-left: calc(-220 * var(--ua));
+  }
+  .team-page .hz__ring {
+    left: 50%;
+    top: calc(8 * var(--ua));
+    width: calc(496 * var(--ua));
+    height: calc(496 * var(--ua));
+    margin-left: calc(-248 * var(--ua));
+  }
+  .team-page .hz__shot {
+    left: 50%;
+    width: calc(470 * var(--ua));
+    margin-left: calc(-235 * var(--ua));
+  }
+  .team-page .hz-note--a { left: 4%; }
+  .team-page .hz-note--b { right: 4%; }
+  .team-page .hz__sticky {
+    display: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .team-page .hz-note {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HR PROFILE (.ho) inside Bootstrap .container / .row / .col-*
+   -------------------------------------------------------------------------- */
+.team-page .ho__bgname {
+  right: 12px;
+}
+
+.team-page .ho__inner.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.team-page .ho__stage {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   DEPARTMENTS SHARED HEADERS (replaces old inline styles on headers)
+   -------------------------------------------------------------------------- */
+.team-page .bz__head.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.team-page .dept-head__lead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.team-page .dept-head__lead .dp__kicker {
+  margin: 0 !important;
+}
+
+.team-page .sm__head.row,
+.team-page .vd__head.row,
+.team-page .cr__head.row {
+  display: flex;
+  flex-wrap: wrap;
+  text-align: left;
+  margin-bottom: 42px;
+}
+
+.team-page .sm__head .dp__no {
+  margin-inline: 0;
+}
+
+.team-page .sm__head .sm__title,
+.team-page .vd__head .vd__title,
+.team-page .cr__head .cr__title {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  opacity: 0.78;
+  margin: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   01 TELESALES (.ts-grid) inside Bootstrap .row / .col-lg-4
+   -------------------------------------------------------------------------- */
+.team-page .ts-grid.row {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
+  gap: 0;
+  margin-top: 0;
+}
+
+.team-page .ts-card {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.team-page .ts-card--priya .ts-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 8%;
+  transform: scale(1.22);
+  transform-origin: 45% 15%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.team-page .ts-card--priya:hover .ts-card__image-wrap img {
+  transform: scale(1.28);
+}
+
+.team-page .ts-card--suvtha .ts-card__image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  transform: none;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.team-page .ts-card--suvtha:hover .ts-card__image-wrap img {
+  transform: scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   02 WEBSITE DEVELOPERS (.cm) inside Bootstrap .container / .row / .col-lg-4
+   -------------------------------------------------------------------------- */
+.team-page .cm__stage.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-inline: calc(var(--bs-gutter-x) * -0.5);
+}
+
+.team-page .cm-card {
+  width: 100% !important;
+  max-width: 340px;
+  margin: 0 auto !important;
+}
+
+@media (max-width: 991.98px) {
+  .team-page .cm__stage.row {
+    padding-bottom: 0;
+    perspective: none;
+  }
+  .team-page .cm-card {
+    --rz: 0deg;
+    --ry: 0deg;
+    --ty: 0px;
+    --sc: 1;
+    --push: 0px;
+    transform: none;
+    height: 440px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03 SOCIAL (.sm__rail), 04 VIDEO (.vd__grid), 05 DESIGN (.cr__plates)
+   -------------------------------------------------------------------------- */
+.team-page .sm__rail.row,
+.team-page .vd__grid.row,
+.team-page .cr__plates.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.team-page .sm-story {
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  .team-page .sm__rail > :nth-child(even) .sm-story {
+    margin-top: 34px;
+  }
+}
+
+.team-page .cr-plate {
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   06 CAREERS (.wk) inside Bootstrap .container / .row / .col-*
+   -------------------------------------------------------------------------- */
+.team-page .wk__head.row,
+.team-page .wk__desks.row,
+.team-page .wk__bar.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.team-page .wk__head.row {
+  margin-bottom: 36px;
+}
+
+.team-page .wk__desks.row {
+  margin-bottom: 28px;
+}
+
+.team-page .wk-desk {
+  height: 100%;
+}

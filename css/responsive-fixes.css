@@ -631,15 +631,23 @@
   .why-choose-us-section { padding-bottom: 72px !important; }
 }
 
-/* index.html - "Why Choose Us" cards (<=991px): the cards have a full orange
-   outline, but leftover rules from the old divider-list layout still set the
-   2nd card's bottom edge to a faint grey line and removed the last card's
-   bottom edge entirely, so "Transparent Pricing" looked cut off. */
+/* index.html - "Why Choose Us" diamond cards (<=991px): ensure no legacy
+   rectangle, bottom divider, or oversized title leaks from responsive.css. */
 @media (max-width: 991.98px) {
   .why-choose-us-style .choose-single-box,
   .why-choose-us-style .choose-single-box:nth-child(2),
+  .why-choose-us-style .column-right .choose-single-box,
   .why-choose-us-style .column-right .choose-single-box:last-child {
-    border-bottom: 2px solid #ea5a06;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    margin: 0 auto 24px !important;
+  }
+  .why-choose-us-style .column-right .choose-single-box:last-child {
+    margin-bottom: 0 !important;
+  }
+  .why-choose-us-style .choose-single-box .choose-content .title {
+    font-size: 18px !important;
   }
 }
 
