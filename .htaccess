@@ -1,11 +1,12 @@
-# Serve the admin-managed Team page at its existing URL.
-# (Apache + mod_rewrite; on hosts without PHP the static team.html is served.)
+# Custom 404 Error Page
+ErrorDocument 404 /404.html
+
+# Serve static pages cleanly and block direct access to database/internal files
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^team\.html$ team.php [L]
 </IfModule>
 
-# Never serve data, include or lock files directly
-<FilesMatch "\.(json\.tmp|lock)$">
+# Never serve data, database, lock or internal PHP helper files directly
+<FilesMatch "\.(json\.tmp|lock|sqlite|db|sql)$">
   Require all denied
 </FilesMatch>

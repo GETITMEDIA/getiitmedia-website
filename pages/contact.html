@@ -1643,6 +1643,16 @@
                         lines.push('*Service:* ' + val('service'));
                         lines.push('', '*Project details:*', val('message'));
 
+                        if (window.location.protocol !== 'file:') {
+                            try {
+                                fetch('enquiry-save.php', {
+                                    method: 'POST',
+                                    body: new FormData(form),
+                                    keepalive: true
+                                }).catch(function () {});
+                            } catch (err) {}
+                        }
+
                         const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
                         const win = window.open(url, '_blank');
                         if (win) win.opener = null;

@@ -69,6 +69,14 @@ if (!move_uploaded_file((string)$file['tmp_name'], $destPath)) {
     json_exit(500, ['ok' => false, 'error' => 'Failed to save uploaded resume on server.']);
 }
 
+require_once __DIR__ . DIRECTORY_SEPARATOR . 'db.php';
+
+$role = trim((string)($_POST['role'] ?? ''));
+$name = trim((string)($_POST['name'] ?? ''));
+$phone = trim((string)($_POST['phone'] ?? ''));
+$experience = trim((string)($_POST['experience'] ?? ''));
+$about = trim((string)($_POST['about'] ?? ''));
+
 $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443)
     || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
@@ -79,7 +87,33 @@ $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/pages/c
 $rootPath = preg_replace('#/pages$#', '', rtrim($scriptDir, '/'));
 $resumeUrl = $scheme . '://' . $host . $rootPath . '/uploads/resumes/' . rawurlencode($finalName);
 
+$leadId = null;
+try {
+    $pdo = get_leads_pdo();
+    $stmt = $pdo->prepare('
+        INSERT INTO career_applications
+            (role, name, phone, experience, about, resume_filename, resume_url, status, ip_address)
+        VALUES
+            (:role, :name, :phone, :experience, :about, :resume_filename, :resume_url, :status, :ip_address)
+    ');
+    $stmt->execute([
+        ':role' => substr($role ?: 'General / Open Role', 0, 120),
+        ':name' => substr($name ?: 'Applicant', 0, 150),
+        ':phone' => substr($phone, 0, 50),
+        ':experience' => substr($experience, 0, 100),
+        ':about' => substr($about, 0, 5000),
+        ':resume_filename' => $finalName,
+        ':resume_url' => $resumeUrl,
+        ':status' => 'New',
+        ':ip_address' => get_client_ip(),
+    ]);
+    $leadId = (int)$pdo->lastInsertId();
+} catch (Throwable $e) {
+    // Resume upload already succeeded; avoid breaking WhatsApp handoff if DB write fails
+}
+
 json_exit(200, [
     'ok' => true,
+    'leadId' => $leadId,
     'resumeUrl' => $resumeUrl,
 ]);
