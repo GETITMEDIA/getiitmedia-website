@@ -2441,17 +2441,7 @@ body,
   }
 }
 
-/* Basic (--web-1) Website card: anchor points from the bottom on desktop; Standard (--web-2) & Dynamic (--web-3) stay top-aligned */
-@media (min-width: 768px) {
-
-  .poster-price-card--web-1 .poster-card__body {
-    top: auto !important;
-    bottom: 36px !important;
-    left: 20px !important;
-    right: 20px !important;
-    justify-content: flex-end !important;
-  }
-}
+/* Basic (--web-1), Standard (--web-2) & Dynamic (--web-3) Website cards: top-aligned on desktop */
 
 /* Basic (--web-1) & Dynamic (--web-3) Website cards: anchor points from the bottom on mobile */
 @media (max-width: 767px) {
@@ -2550,5 +2540,258 @@ body,
     line-height: 1.4 !important;
     font-weight: 500 !important;
     color: #16161a !important;
+  }
+}
+
+/* Keep clear spacing between card visuals and text content (desktop) */
+@media (min-width: 768px) {
+  .poster-price-card--gmb .poster-card__body,
+  .poster-price-card--seo .poster-card__body {
+    top: 56% !important;
+  }
+
+  .poster-price-card--web-1 .poster-card__body,
+  .poster-price-card--web-2 .poster-card__body,
+  .poster-price-card--web-3 .poster-card__body {
+    top: 56% !important;
+    bottom: 28px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .poster-price-card--social-media .poster-card__visual,
+  .poster-price-card--dm-standard .poster-card__visual,
+  .poster-price-card--dm-premium .poster-card__visual {
+    left: -86px !important;
+    top: auto !important;
+    bottom: -24px !important;
+    width: 68% !important;
+  }
+
+  .poster-price-card--dm-premium .poster-card__visual[src*="french-fries.png"] {
+    bottom: -28px !important;
+  }
+
+  .poster-price-card--dm-standard .poster-card__visual[src*="potato.png"] {
+    left: -4px !important;
+    top: 57% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 45% !important;
+  }
+
+  .poster-price-card--ad-film .poster-card__visual-light {
+    left: -34px !important;
+    top: 31% !important;
+    width: 52% !important;
+  }
+
+  .poster-price-card--ad-film .poster-card__visual-woman {
+    left: -34px !important;
+    top: auto !important;
+    bottom: -10px !important;
+    width: 58% !important;
+  }
+
+  .poster-price-card--social-media .poster-card__body,
+  .poster-price-card--dm-standard .poster-card__body,
+  .poster-price-card--dm-premium .poster-card__body,
+  .poster-price-card--ad-film .poster-card__body {
+    top: 26% !important;
+    bottom: 10% !important;
+    left: 44% !important;
+    right: 12px !important;
+  }
+}
+
+/* Mobile S (320px) */
+@media (max-width: 374px) {
+  .poster-price-card--social-media .poster-card__visual,
+  .poster-price-card--dm-standard .poster-card__visual,
+  .poster-price-card--dm-premium .poster-card__visual {
+    width: 66% !important;
+    left: -74px !important;
+    top: auto !important;
+    bottom: -14px !important;
+  }
+
+  .poster-price-card--dm-premium .poster-card__visual[src*="french-fries.png"] {
+    bottom: -24px !important;
+  }
+
+  .poster-price-card--dm-standard .poster-card__visual[src*="potato.png"] {
+    left: -4px !important;
+    top: 57% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    width: 43% !important;
+  }
+
+  .poster-price-card--ad-film .poster-card__visual-light {
+    width: 48% !important;
+    left: -18px !important;
+    top: 30% !important;
+  }
+
+  .poster-price-card--ad-film .poster-card__visual-woman {
+    width: 52% !important;
+    left: -16px !important;
+    top: auto !important;
+    bottom: -6px !important;
+  }
+
+  .poster-price-card--social-media .poster-card__body,
+  .poster-price-card--dm-standard .poster-card__body,
+  .poster-price-card--dm-premium .poster-card__body,
+  .poster-price-card--ad-film .poster-card__body {
+    top: 26% !important;
+    bottom: 10% !important;
+    left: 41% !important;
+    right: 8px !important;
+  }
+
+  .poster-price-card .poster-card__title {
+    font-size: 1.2rem !important;
+  }
+
+  .poster-price-card .poster-card__price {
+    font-size: 1.35rem !important;
+  }
+
+  .poster-price-card--social-media .poster-pill-icon,
+  .poster-price-card--dm-standard .poster-pill-icon,
+  .poster-price-card--dm-premium .poster-pill-icon,
+  .poster-price-card--ad-film .poster-pill-icon {
+    width: 28px !important;
+    font-size: 11px !important;
+  }
+
+  .poster-price-card--social-media .poster-pill-text,
+  .poster-price-card--dm-standard .poster-pill-text,
+  .poster-price-card--dm-premium .poster-pill-text,
+  .poster-price-card--ad-film .poster-pill-text {
+    font-size: 0.68rem !important;
+    line-height: 1.15 !important;
+  }
+}
+
+/* Mobile M (375px) & Mobile L (425px) */
+@media (min-width: 375px) and (max-width: 480px) {
+  .poster-price-card--social-media .poster-card__body,
+  .poster-price-card--dm-standard .poster-card__body,
+  .poster-price-card--dm-premium .poster-card__body,
+  .poster-price-card--ad-film .poster-card__body {
+    left: 42% !important;
+    right: 12px !important;
+  }
+
+  .poster-price-card--social-media .poster-pill-text,
+  .poster-price-card--dm-standard .poster-pill-text,
+  .poster-price-card--dm-premium .poster-pill-text,
+  .poster-price-card--ad-film .poster-pill-text {
+    font-size: 0.74rem !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Standard (--web-2) & Dynamic (--web-3) Website cards on mobile: clear the badge above and remove gap below image */
+@media (max-width: 767px) {
+  .poster-price-card--web-2 .poster-card__visual,
+  .poster-price-card--web-3 .poster-card__visual {
+    top: 24% !important;
+  }
+
+  .poster-price-card--web-2 .poster-card__body {
+    top: 58% !important;
+    bottom: 24px !important;
+    left: 20px !important;
+    right: 20px !important;
+    justify-content: flex-start !important;
+  }
+
+  .poster-price-card--web-3 .poster-card__body {
+    top: 58% !important;
+    bottom: 24px !important;
+    left: 20px !important;
+    right: 20px !important;
+    justify-content: flex-start !important;
+  }
+
+  /* Basic Website (--web-1) on mobile S, M, L: tight, subtle breathing room above & below parachute illustration */
+  .poster-price-card--web-1 {
+    min-height: 700px !important;
+  }
+
+  .poster-price-card--web-1 .poster-card__visual {
+    top: 19% !important;
+    width: 48% !important;
+  }
+
+  .poster-price-card--web-1 .poster-card__body {
+    bottom: 24px !important;
+  }
+}
+
+@media (max-width: 374px) {
+  .poster-price-card--web-1 {
+    min-height: 670px !important;
+  }
+
+  .poster-price-card--web-1 .poster-card__visual {
+    top: 19% !important;
+    width: 46% !important;
+  }
+}
+
+/* Mobile App Development (--mobile-app) on Mobile M & L: subtle gap below the image */
+@media (min-width: 375px) and (max-width: 767px) {
+  .poster-price-card--mobile-app .poster-card__visual {
+    top: 21% !important;
+  }
+
+  .poster-price-card--mobile-app .poster-card__body {
+    top: 55% !important;
+  }
+}
+
+/* E-Commerce Website (--web-4) on Mobile S & M: remove white gap below image while keeping L intact */
+@media (max-width: 419px) {
+  .poster-price-card.poster-price-card--web-4 .poster-card__body {
+    top: 360px !important;
+  }
+}
+
+@media (max-width: 374px) {
+  .poster-price-card.poster-price-card--web-4 .poster-card__body {
+    top: 335px !important;
+  }
+
+  .poster-price-card--web-2 .poster-card__body,
+  .poster-price-card--web-3 .poster-card__body {
+    top: 51% !important;
+  }
+}
+
+/* Wide single-column phones (430px–575px): keep --web-2 & --web-3 visual proportional and clear of text */
+@media (min-width: 430px) and (max-width: 575px) {
+  .poster-price-card--web-2 .poster-card__visual,
+  .poster-price-card--web-3 .poster-card__visual {
+    width: 84% !important;
+  }
+
+  .poster-price-card--web-2 .poster-card__body,
+  .poster-price-card--web-3 .poster-card__body {
+    top: 60% !important;
+  }
+}
+
+/* Mobile L (390px–575px): give --gmb and --seo a light gap below the illustration */
+@media (min-width: 390px) and (max-width: 575px) {
+  .poster-price-card--gmb .poster-card__body {
+    top: 58% !important;
+  }
+
+  .poster-price-card--seo .poster-card__body {
+    top: 56% !important;
   }
 }
